@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/Button';
 import Image from 'next/image';
 
 const OPEN_EVENT = 'cookie-consent:open';
-const EXIT_DURATION = 400;
 
 const DEFAULT_CATEGORIES = [
   {
@@ -40,6 +39,19 @@ const DEFAULT_LABELS = {
   manage: 'Manage',
   alwaysOn: 'Always on',
 };
+
+function saveToServer(version, action, preferences) {
+  fetch('/api/cookie-consent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ version: String(version), action, preferences }),
+    keepalive: true, // still sends if the user leaves the page
+  })
+    .then(async (res) => {
+      if (!res.ok) console.error('Consent not saved:', res.status, await res.text());
+    })
+    .catch((err) => console.error('Consent not saved:', err));
+}
 
 function readStored(storageKey) {
   try {
@@ -80,7 +92,7 @@ function ConsentSwitch({ checked, disabled, onChange, labelledBy }) {
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={[
-        'relative inline-flex h-5.5 w-10 shrink-0 items-center rounded-full transition-colors duration-200',
+        'relative inline-flex h-5.5 w-10 shrink-0 items-center rounded-full',
         'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none',
         'disabled:cursor-not-allowed disabled:opacity-60',
         checked ? 'bg-primary' : 'bg-muted-foreground/30',
@@ -89,7 +101,7 @@ function ConsentSwitch({ checked, disabled, onChange, labelledBy }) {
       <span
         aria-hidden="true"
         className={[
-          'pointer-events-none block h-4.5 w-4.5 rounded-full bg-white shadow-sm transition-transform duration-200',
+          'pointer-events-none block h-4.5 w-4.5 rounded-full bg-white shadow-sm',
           checked ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0.5 rtl:-translate-x-0.5',
         ].join(' ')}
       />
@@ -100,8 +112,7 @@ function ConsentSwitch({ checked, disabled, onChange, labelledBy }) {
 export function CookieConsent({
   storageKey = 'cookie-consent',
   version = '1',
-  delay = 1200,
-  from = 'bottom',
+  delay = 150,
   categories = DEFAULT_CATEGORIES,
   defaultPreferences,
   privacyHref = '/privacy',
@@ -111,8 +122,7 @@ export function CookieConsent({
 }) {
   const t = { ...DEFAULT_LABELS, ...labels };
 
-  const [rendered, setRendered] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
 
   const initialPrefs = useMemo(() => {
@@ -130,13 +140,8 @@ export function CookieConsent({
     onChangeRef.current = onChange;
   }, [onChange]);
 
-  const exitTimer = useRef(null);
-
   const show = useCallback(() => {
-    clearTimeout(exitTimer.current);
-    setRendered(true);
-
-    requestAnimationFrame(() => requestAnimationFrame(() => setVisible(true)));
+    setOpen(true);
   }, []);
 
   useEffect(() => {
@@ -164,36 +169,63 @@ export function CookieConsent({
     return () => window.removeEventListener(OPEN_EVENT, handler);
   }, [storageKey, categories, initialPrefs, show]);
 
-  useEffect(() => () => clearTimeout(exitTimer.current), []);
+  // const commit = useCallback(
+  //   (next) => {
+  //     writeStored(storageKey, version, next);
+  //     setPrefs(next);
+  //     onChangeRef.current?.(next);
+  //     setOpen(false);
+  //     setExpanded(false);
+  //   },
+  //   [storageKey, version],
+  // );
 
   const commit = useCallback(
-    (next) => {
+    (next, action) => {
       writeStored(storageKey, version, next);
+      saveToServer(version, action, next);
       setPrefs(next);
       onChangeRef.current?.(next);
-      setVisible(false);
+      setOpen(false);
       setExpanded(false);
-      exitTimer.current = setTimeout(() => setRendered(false), EXIT_DURATION);
     },
     [storageKey, version],
   );
 
+  // const acceptAll = () => {
+  //   const next = {};
+  //   for (const c of categories) next[c.id] = true;
+  //   commit(next);
+  // };
+
+  // const rejectAll = () => {
+  //   const next = {};
+  //   for (const c of categories) next[c.id] = Boolean(c.required);
+  //   commit(next);
+  // };
+
+  // const save = () => {
+  //   const next = {};
+  //   for (const c of categories) next[c.id] = Boolean(c.required) || Boolean(prefs[c.id]);
+  //   commit(next);
+  // };
+
   const acceptAll = () => {
     const next = {};
     for (const c of categories) next[c.id] = true;
-    commit(next);
+    commit(next, 'accept_all');
   };
 
   const rejectAll = () => {
     const next = {};
     for (const c of categories) next[c.id] = Boolean(c.required);
-    commit(next);
+    commit(next, 'reject_all');
   };
 
   const save = () => {
     const next = {};
     for (const c of categories) next[c.id] = Boolean(c.required) || Boolean(prefs[c.id]);
-    commit(next);
+    commit(next, 'custom');
   };
 
   const setPref = (id, value) => setPrefs((prev) => ({ ...prev, [id]: value }));
@@ -205,10 +237,7 @@ export function CookieConsent({
     }
   };
 
-  if (!rendered) return null;
-
-  const hiddenClass =
-    from === 'left' ? 'opacity-0 -translate-x-10 rtl:translate-x-10' : 'opacity-0 translate-y-8';
+  if (!open) return null;
 
   return (
     <div
@@ -220,8 +249,6 @@ export function CookieConsent({
       className={[
         'fixed inset-s-4 bottom-4 z-60 flex w-[calc(100%-2rem)] max-w-sm flex-col gap-4',
         'rounded-xl border border-border bg-card p-5 text-card-foreground shadow-lg',
-        'transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none',
-        visible ? 'translate-x-0 translate-y-0 opacity-100' : `${hiddenClass} pointer-events-none`,
         className,
       ].join(' ')}
     >

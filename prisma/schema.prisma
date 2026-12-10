@@ -6,3 +6,17 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+model CookieConsent {
+  id        String   @id @default(cuid())
+  version   String
+  action    String   // accept_all | reject_all | custom
+  necessary Boolean  @default(true)
+  analytics Boolean  @default(false)
+  marketing Boolean  @default(false)
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

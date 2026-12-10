@@ -1418,30 +1418,24 @@
           "role": "Founder, Brightpath"
         }
       ],
-      "results": [
+      "achievements_title": "Our achievements in numbers",
+      "achievements_description": "Providing businesses with effective tools to improve workflows, boost efficiency, and encourage growth.",
+      "achievements": [
         {
-          "value": "80%",
-          "label": "less time spent on manual tasks",
-          "isIncrease": false,
-          "client": "Client A"
+          "label": "Companies Supported",
+          "value": "300+"
         },
         {
-          "value": "30%",
-          "label": "lower support costs",
-          "isIncrease": false,
-          "client": "Client B"
+          "label": "Projects Finalized",
+          "value": "800+"
         },
         {
-          "value": "45%",
-          "label": "more qualified leads",
-          "isIncrease": true,
-          "client": "Client C"
+          "label": "Happy Customers",
+          "value": "99%"
         },
         {
-          "value": "$100K",
-          "label": "saved per year",
-          "isIncrease": true,
-          "client": "Client D"
+          "label": "Recognized Awards",
+          "value": "10+"
         }
       ]
     },
@@ -1498,16 +1492,24 @@
       "description_1": "We are an independent studio of strategists, designers and engineers. We help ambitious companies turn a clear idea into a brand, a website or a product that works.",
       "description_2": "Every project starts with listening. We learn how your business runs, who you serve and what sets you apart, then we shape the work around those answers. Small senior team, direct communication, no surprises.",
       "pillars": ["Brand strategy", "Web design", "Development", "Content"],
+      "image": "/home/trash/johnson-wang-ii4sr-nkkbc-unsplash.webp",
       "image_alt": "Our team working together in the studio",
       "badge_value": "Since 2014",
       "badge_label": "Working with startups and established brands",
       "cta_label": "Start a project",
       "cta_href": "/contact",
+      "featured_stat": {
+        "value": "250+",
+        "title": "Projects Delivered",
+        "description": "Partnering with ambitious startups and established brands across web, product, and identity.",
+        "image": "/home/section_6/anthony-rosset-5r5554u-mho-unsplash.webp",
+        "image_alt": "Studio collaboration and design review"
+      },
       "stats": [
         { "value": "10+", "label": "Years of experience" },
-        { "value": "250+", "label": "Projects delivered" },
         { "value": "100+", "label": "Brands served" },
-        { "value": "30%", "label": "Average rise in engagement" }
+        { "value": "30%", "label": "Average rise in engagement" },
+        { "value": "24/7", "label": "Dedicated support" }
       ]
     }
   }

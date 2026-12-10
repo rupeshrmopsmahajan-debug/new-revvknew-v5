@@ -70,7 +70,7 @@ export default async function RootLayout({ children }) {
               {children}
             </main>
             <Footer />
-            <CookieConsent from="bottom" delay={2000} privacyHref="/privacy" />
+          <CookieConsent delay={250} privacyHref="/privacy" />
             {/* <Intercom calendlyUrl="https://calendly.com/your-team/intro" /> */}
           </Providers>
         </NextIntlClientProvider>
