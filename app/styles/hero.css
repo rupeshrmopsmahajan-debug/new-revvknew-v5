@@ -1,0 +1,83 @@
+@property --p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer components {
+  .hero-pinned {
+    --gap: 16px;
+    --gap-x: 16px;
+    --r: calc(var(--radius) + 4px);
+    --top: 28svh;
+    --bot: 4svh;
+    --side: 4vw;
+    --pad: 2rem;
+
+    --t: clamp(0, calc(var(--p) / 0.3), 1);
+    --open: calc(1 - var(--t) * var(--t) * (3 - 2 * var(--t)));
+    --head-t: clamp(0, calc(var(--p) / 0.2), 1);
+    --head-o: calc(1 - clamp(0, calc(var(--p) / 0.14), 1));
+    --content-t: clamp(0, calc((var(--p) - 0.26) / 0.18), 1);
+    --shade-t: clamp(0, calc((var(--p) - 0.12) / 0.28), 1);
+    --scale-t: clamp(0, calc(var(--p) / 0.35), 1);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-pinned {
+      --pad: 3rem;
+    }
+  }
+
+  .hero-frame {
+    clip-path: inset(
+      calc(var(--gap) + var(--open) * (var(--top) - var(--gap)))
+        calc(var(--gap-x) + var(--open) * (var(--side) - var(--gap-x)))
+        calc(var(--gap) + var(--open) * (var(--bot) - var(--gap)))
+        calc(var(--gap-x) + var(--open) * (var(--side) - var(--gap-x))) round var(--r)
+    );
+  }
+
+  .hero-head {
+    opacity: var(--head-o);
+    transform: translate3d(0, calc(var(--head-t) * -24svh), 0);
+  }
+
+  .hero-video {
+    transform: scale(calc(1.2 - 0.2 * var(--scale-t)));
+  }
+
+  .hero-shade {
+    opacity: var(--shade-t);
+  }
+
+  .hero-content {
+    opacity: var(--content-t);
+    transform: translate3d(0, calc((1 - var(--content-t)) * 32px), 0);
+  }
+
+  .hero-play {
+    right: calc(var(--gap-x) + var(--open) * (var(--side) - var(--gap-x)) + var(--pad));
+    bottom: calc(var(--gap) + var(--open) * (var(--bot) - var(--gap)) + var(--pad));
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .hero-pinned {
+    animation: hero-progress linear both;
+    animation-timeline: view();
+    animation-range: contain 0% contain 100%;
+  }
+
+  @keyframes hero-progress {
+    to {
+      --p: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pinned {
+    animation: none;
+  }
+}

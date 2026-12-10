@@ -1,0 +1,1514 @@
+{
+  "Header": {
+    "accessibility": {
+      "mainNavigation": "Main",
+      "mobileNavigation": "Mobile",
+      "home": "Home",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "navigation": {
+      "expertise": "Expertise",
+      "methodologies": "Methodologies",
+      "verticals": "Industries",
+      "impact": "Insights",
+      "studio": "About us"
+    },
+    "buttons": {
+      "bookCall": "Let's talk"
+    },
+    "Expertise": {
+      "columns": [
+        {
+          "title": "Demand Generation",
+          "links": [
+            {
+              "label": "B2B Lead Generation",
+              "href": "#"
+            },
+            {
+              "label": "Account-Based Marketing",
+              "href": "#"
+            },
+            {
+              "label": "Content Syndication",
+              "href": "#"
+            },
+            {
+              "label": "Lead Qualification",
+              "href": "#"
+            },
+            {
+              "label": "Pipeline Acceleration",
+              "href": "#"
+            },
+            {
+              "label": "Campaign Management",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "title": "Data Intelligence",
+          "links": [
+            {
+              "label": "Account Intelligence",
+              "href": "#"
+            },
+            {
+              "label": "Intent Data",
+              "href": "#"
+            },
+            {
+              "label": "Buyer Intent Signals",
+              "href": "#"
+            },
+            {
+              "label": "B2B Contact Data",
+              "href": "#"
+            },
+            {
+              "label": "Marketing Analytics",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "title": "Marketing",
+          "links": [
+            {
+              "label": "Content Strategy",
+              "href": "#"
+            },
+            {
+              "label": "Email Marketing",
+              "href": "#"
+            },
+            {
+              "label": "Social Media Marketing",
+              "href": "#"
+            },
+            {
+              "label": "Marketing Automation",
+              "href": "#"
+            },
+            {
+              "label": "Revenue Attribution",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "title": "AI & Growth",
+          "links": [
+            {
+              "label": "AI-Powered Marketing",
+              "href": "#"
+            },
+            {
+              "label": "Generative Engine Optimization",
+              "href": "#"
+            },
+            {
+              "label": "Lead Scoring",
+              "href": "#"
+            },
+            {
+              "label": "Buyer Journey Mapping",
+              "href": "#"
+            },
+            {
+              "label": "Marketing Intelligence",
+              "href": "#"
+            },
+            {
+              "label": "Sales Alignment",
+              "href": "#"
+            }
+          ]
+        }
+      ],
+      "buttons": {
+        "browseAllFeatures": "Explore our expertise",
+        "buildingNext": "Where B2B growth is heading",
+        "tryItOut": "Explore"
+      },
+      "media": {
+        "image": "/header/expertise-banner-1.webp",
+        "imageAlt": "",
+        "title": "Building Smarter B2B Growth Through Data, Content and AI"
+      }
+    },
+    "Impact": {
+      "resourceCenter": {
+        "image": "/header/impact-banner-1.webp",
+        "imageAlt": "",
+        "title": "Knowledge Center",
+        "description": "Explore ideas shaping modern B2B marketing",
+        "button": "Explore insights"
+      },
+      "exploreTitle": "Explore",
+      "explore": [
+        {
+          "label": "Webinars",
+          "description": "Conversations with B2B marketing experts",
+          "href": "#"
+        },
+        {
+          "label": "Blogs",
+          "description": "Ideas and insights from our team",
+          "href": "#"
+        },
+        {
+          "label": "Videos",
+          "description": "Explore marketing ideas in action",
+          "href": "#"
+        },
+        {
+          "label": "Whitepapers",
+          "description": "Discover practical industry perspectives",
+          "href": "#"
+        },
+        {
+          "label": "Resources",
+          "description": "Explore guides, research and insights",
+          "href": "#",
+          "external": true
+        }
+      ],
+      "updates": [
+        {
+          "title": "Latest Industry Insights",
+          "description": "Fresh perspectives on B2B marketing",
+          "href": "#",
+          "image": "/header/impact-banner-2.webp",
+          "imageAlt": ""
+        },
+        {
+          "title": "Marketing Perspectives",
+          "description": "Ideas shaping the future of growth",
+          "href": "#",
+          "image": "/header/impact-banner-3.webp",
+          "imageAlt": ""
+        }
+      ]
+    },
+    "Methodologies": {
+      "columns": [
+        {
+          "title": "Intelligence",
+          "items": [
+            {
+              "key": "conversationalAnalytics",
+              "label": "Buyer intelligence",
+              "description": "Understand the people behind decisions",
+              "icon": "helpCircle",
+              "href": "#"
+            },
+            {
+              "key": "dataApps",
+              "label": "Account intelligence",
+              "description": "Build a clearer view of target accounts",
+              "icon": "gripVertical",
+              "href": "#"
+            },
+            {
+              "key": "metricsCatalog",
+              "label": "Marketing analytics",
+              "description": "Bring campaign performance into focus",
+              "icon": "chartBar",
+              "href": "#"
+            },
+            {
+              "key": "embeddedAnalytics",
+              "label": "Intent intelligence",
+              "description": "Recognize signals across buyer journeys",
+              "icon": "share",
+              "href": "#"
+            },
+            {
+              "key": "interactiveDashboards",
+              "label": "Performance insights",
+              "description": "Make sense of every campaign metric",
+              "icon": "layoutDashboard",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "title": "Growth",
+          "items": [
+            {
+              "key": "contextLayer",
+              "label": "Audience strategy",
+              "description": "Find the right buyers for your brand",
+              "icon": "stack2",
+              "href": "#"
+            },
+            {
+              "key": "analyticsAsCode",
+              "label": "Campaign strategy",
+              "description": "Build focused, insight-led campaigns",
+              "icon": "code",
+              "href": "#"
+            },
+            {
+              "key": "selfImprovingAnalytics",
+              "label": "Growth optimization",
+              "description": "Improve campaigns through ongoing insights",
+              "icon": "trendingUp",
+              "href": "#"
+            },
+            {
+              "key": "integrations",
+              "label": "Marketing channels",
+              "description": "Connect with the channels buyers use",
+              "icon": "components",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "items": [
+            {
+              "key": "changelog",
+              "label": "Latest insights",
+              "description": "Explore our newest marketing perspectives",
+              "icon": "list",
+              "href": "#"
+            },
+            {
+              "key": "tryLiveDemo",
+              "label": "Explore our work",
+              "description": "See how our approach comes together",
+              "icon": "chevronRight",
+              "href": "#"
+            }
+          ]
+        }
+      ],
+      "media": {
+        "image": "/header/methodologies-banner-1.webp",
+        "imageAlt": "banner",
+        "title": "Building Smarter B2B Growth Through Data, Content and AI",
+        "href": "#"
+      }
+    },
+    "Verticals": {
+      "productsTitle": "Industries",
+      "platformTitle": "Capabilities",
+      "products": [
+        {
+          "key": "billing",
+          "label": "Technology & SaaS",
+          "description": "Reach the decision-makers shaping technology",
+          "icon": "creditCard",
+          "href": "#"
+        },
+        {
+          "key": "collections",
+          "label": "FinTech & Finance",
+          "description": "Connect with buyers across financial services",
+          "icon": "calendarCheck",
+          "href": "#"
+        },
+        {
+          "key": "revenueRecognition",
+          "label": "Healthcare & Life Sciences",
+          "description": "Build meaningful connections across complex industries",
+          "icon": "chartBar",
+          "href": "#"
+        },
+        {
+          "key": "reporting",
+          "label": "Data & Analytics",
+          "description": "Turn audience insights into smarter decisions",
+          "icon": "fileText",
+          "href": "#"
+        },
+        {
+          "key": "payments",
+          "label": "Manufacturing & Enterprise",
+          "description": "Reach business buyers across global markets",
+          "icon": "cashBanknote",
+          "href": "#"
+        }
+      ],
+      "platform": [
+        {
+          "label": "Demand Generation",
+          "description": "Build consistent engagement with your target audience",
+          "href": "#"
+        },
+        {
+          "label": "Account Intelligence",
+          "description": "Understand accounts through meaningful data signals",
+          "href": "#"
+        },
+        {
+          "label": "Content Marketing",
+          "description": "Create relevant content for every buyer journey",
+          "href": "#"
+        },
+        {
+          "label": "AI & Marketing Intelligence",
+          "description": "Apply emerging technology to modern marketing",
+          "href": "#"
+        }
+      ],
+      "guide": {
+        "eyebrow": "Guide",
+        "title": "What is Account Intelligence?",
+        "button": "Explore insights",
+        "href": "https://example.com"
+      },
+      "cards": [
+        {
+          "title": "Latest Industry Insights",
+          "description": "Fresh perspectives on B2B marketing",
+          "image": "/header/vertical-banner-1.webp",
+          "imageAlt": "",
+          "href": "#"
+        },
+        {
+          "title": "Marketing Perspectives",
+          "description": "Ideas shaping the future of growth",
+          "image": "/header/vertical-banner-2.webp",
+          "imageAlt": "",
+          "href": "#"
+        }
+      ]
+    }
+  },
+  "Hero": {
+    "videoSrc": "/home/hero/hero.mp4",
+    "posterSrc": "/home/hero/hero-banner.png",
+    "headline": "Turn B2B intelligence into meaningful growth.",
+    "copy": "We connect data, content and campaigns to help B2B brands reach the right buyers and build stronger relationships.",
+    "primaryCta": "Let's talk",
+    "primaryCtaHref": "#contact",
+    "secondaryCta": "Explore our work",
+    "secondaryCtaHref": "#work",
+    "playVideoLabel": "Play video",
+    "pauseVideoLabel": "Pause video",
+    "stats": {
+      "bookedMeetings": {
+        "value": "3.4x",
+        "label": "Smarter audience engagement"
+      },
+      "replyRate": {
+        "value": "42%",
+        "label": "Campaign engagement rate"
+      },
+      "firstMeeting": {
+        "value": "14 days",
+        "label": "From insight to action"
+      }
+    }
+  },
+  "Section_2": {
+    "title": "Our Expertise. Built for B2B Growth.",
+    "lead": "Every engagement starts with understanding your audience and turns insight into focused marketing action.",
+    "projects": {
+      "saasPipeline": {
+        "image": "/home/section_2/cabri-caldwell-iv-n0ovjgcs-unsplash.webp",
+        "href": "#client-success-stories",
+        "title": "SaaS Demand Generation",
+        "description": "A targeted lead generation approach designed to connect growing SaaS brands with relevant business buyers.",
+        "tags": ["B2B Lead Gen", "Demand Generation"]
+      },
+      "fintechExecutive": {
+        "image": "/home/section_2/austin-distel-mpn7xjkq-ns-unsplash.webp",
+        "href": "#client-success-stories",
+        "title": "FinTech Account Intelligence",
+        "description": "A focused account-based approach that helps FinTech brands identify and engage relevant decision-makers.",
+        "tags": ["Account Intelligence", "ABM"]
+      },
+      "healthcareWebinar": {
+        "image": "/home/section_2/carlos-gil-nujx4f9s-mo-unsplash.webp",
+        "href": "#client-success-stories",
+        "title": "Healthcare Content Campaigns",
+        "description": "A content-led engagement program that connects healthcare brands with relevant industry audiences.",
+        "tags": ["Content Syndication", "Email Marketing"]
+      }
+    }
+  },
+  "Section_3": {
+    "eyebrow": "Our approach",
+    "title": "Every strategy starts with understanding",
+    "lead": "Meaningful B2B growth begins with knowing your audience. We combine market research, account intelligence and relevant messaging to build campaigns around real buyer needs. From planning to reporting, every step has a clear purpose.",
+    "outputPrefix": "The outcome: ",
+    "cta": "Discuss your goals",
+    "ctaHref": "https://example.com",
+    "images": {
+      "main": {
+        "src": "/home/section_3/pawel-czerwinski-6lqdfgob1iw-unsplash.webp",
+        "alt": "Our team discussing B2B marketing strategy"
+      },
+      "one": {
+        "src": "/home/section_3/stripped-compressed-pink-themed-corporate-training-seminar.webp",
+        "alt": "Marketing intelligence and campaign performance dashboard"
+      },
+      "two": {
+        "src": "/home/section_3/stripped_compressed_Vibrant Pink Collaborative Tech Office.png",
+        "alt": "A marketing team planning content and campaign messaging"
+      },
+      "banner": {
+        "src": "/home/section_3/15-demand-generation-statistics.webp",
+        "alt": "B2B demand generation insights and statistics",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    "stats": {
+      "replyRate": {
+        "value": "4–8%",
+        "label": "Positive engagement benchmark"
+      },
+      "meetings": {
+        "value": "20+",
+        "label": "Buyer conversations to explore"
+      },
+      "firstMeeting": {
+        "value": "21 days",
+        "label": "From strategy to activation"
+      }
+    },
+    "steps": {
+      "audience": {
+        "name": "Research",
+        "when": "Week 1",
+        "text": "We understand your market, define your ideal customer profile and identify relevant accounts and decision-makers. We examine available data and buyer signals to create a clear foundation for your marketing program.",
+        "output": "Audience insights + target account plan"
+      },
+      "messaging": {
+        "name": "Strategy",
+        "when": "Week 2",
+        "text": "We shape campaign messaging, content themes and channel priorities around your audience. Each touchpoint is designed to address buyer needs and communicate a relevant value proposition.",
+        "output": "Campaign strategy + content direction"
+      },
+      "launch": {
+        "name": "Activation",
+        "when": "Week 3",
+        "text": "We activate campaigns across relevant channels and bring your content to the right audiences. Engagement is monitored throughout the campaign so the team can identify opportunities and refine execution.",
+        "output": "Live campaigns + audience engagement"
+      },
+      "reporting": {
+        "name": "Optimization",
+        "when": "Ongoing",
+        "text": "We review campaign activity, audience engagement and performance indicators to understand what is working. Regular reporting helps your team make informed decisions and plan the next steps.",
+        "output": "Performance insights + growth roadmap"
+      }
+    },
+    "quote": {
+      "text": "Strong marketing begins with a clear understanding of the audience. When data, content and campaign execution work together, every interaction becomes more relevant and meaningful.",
+      "name": "Our perspective",
+      "role": "Revknew Media"
+    }
+  },
+  "Section_4": {
+    "title": "Driving meaningful growth through",
+    "titleAccent": "connected marketing",
+    "description": "Bringing audience intelligence, strategic campaigns and media reach together to create value for B2B brands.",
+    "footnote": "A snapshot of our B2B marketing capabilities and media network.",
+    "metrics": {
+      "qualifiedLeads": {
+        "value": 148,
+        "suffix": "k+",
+        "label": "Audience connections",
+        "tag": "Reach",
+        "note": "Connecting B2B brands with relevant audiences through targeted campaigns."
+      },
+      "campaignsOnSchedule": {
+        "value": 99,
+        "suffix": "%",
+        "label": "Campaigns delivered on schedule",
+        "note": "Coordinated planning and execution across campaign milestones."
+      },
+      "returnOnSpend": {
+        "value": 6,
+        "suffix": "x",
+        "label": "Marketing impact multiplier",
+        "note": "A focus on meaningful engagement, campaign insights and growth opportunities."
+      },
+      "industriesServed": {
+        "value": 34,
+        "suffix": "+",
+        "label": "Industries and business sectors",
+        "note": "Relevant marketing perspectives across technology and enterprise markets."
+      },
+      "mediaProperties": {
+        "value": 6,
+        "suffix": "",
+        "label": "Media properties in our network",
+        "note": "Specialized platforms covering technology, business and marketing."
+      }
+    }
+  },
+  "Section_5": {
+    "rows": {
+      "demandGen": {
+        "tone": "primary",
+        "ctaHref": "#bant-lead-gen",
+        "eyebrow": "For marketing teams",
+        "title": "Build campaigns around the right audience",
+        "body": "From audience research to lead qualification, every campaign is shaped to connect your brand with relevant business buyers.",
+        "ctaLabel": "Explore demand generation",
+        "visual": {
+          "title": "Campaign readiness checklist",
+          "rows": {
+            "audienceMatch": {
+              "label": "Audience alignment",
+              "value": "Approved"
+            },
+            "bantCriteria": {
+              "label": "Buyer qualification",
+              "value": "Verified"
+            },
+            "leadValidation": {
+              "label": "Data validation",
+              "value": "Quality checked"
+            },
+            "crmHandoff": {
+              "label": "Sales alignment",
+              "value": "Confirmed"
+            }
+          },
+          "stat": {
+            "value": 98,
+            "suffix": "%",
+            "label": "Campaign quality score"
+          }
+        }
+      },
+      "growthLeaders": {
+        "tone": "surface",
+        "reverse": true,
+        "ctaHref": "#our-philosophy",
+        "eyebrow": "For growth leaders",
+        "title": "Turn marketing insight into action",
+        "body": "We bring research, strategy and campaign execution into one connected process, giving every stakeholder a clear view of the next step.",
+        "ctaLabel": "Explore our approach",
+        "visual": {
+          "title": "Your path to engagement",
+          "weeksUnit": "{count} weeks",
+          "total": 5,
+          "stages": {
+            "discovery": {
+              "label": "Research & strategy",
+              "weeks": 2
+            },
+            "launch": {
+              "label": "Activate & optimize",
+              "weeks": 3
+            }
+          },
+          "thenBadge": "Next",
+          "note": "A clearer view of your audience and growth opportunities"
+        }
+      }
+    }
+  },
+  "Section_6": {
+    "eyebrow": "Our media network",
+    "title": "Ideas and insights across industries",
+    "description": "A network of focused media platforms sharing perspectives on technology, leadership and emerging business trends.",
+    "cta": "Explore platform",
+    "featured": {
+      "company": "CXO Tech Hub",
+      "logo": "/footer/propertylogos/cxotechhub.svg",
+      "image": "/home/section_6/anthony-rosset-5r5554u-mho-unsplash.webp",
+      "link": "https://example.com",
+      "tags": "Technology / Business Leadership",
+      "title": "Technology insights for modern leaders.",
+      "subtitle": "Exploring innovation, leadership and enterprise technology."
+    },
+    "items": {
+      "dataCenterAllianz": {
+        "company": "Data Center Allianz",
+        "logo": "/footer/propertylogos/datacenterallianz.svg",
+        "image": "",
+        "link": "https://example.com",
+        "tags": "Data Centers / Digital Infrastructure",
+        "title": "Inside the future of digital infrastructure.",
+        "subtitle": "Exploring data centers, cloud and infrastructure trends."
+      },
+      "digitalTechnologi": {
+        "company": "Digital Technologi",
+        "logo": "/footer/propertylogos/digitaltechnologi.svg",
+        "image": "",
+        "link": "https://example.com",
+        "tags": "Digital Innovation / Emerging Technology",
+        "title": "Ideas shaping the digital business landscape.",
+        "subtitle": "Understanding technology and its business impact."
+      }
+    }
+  },
+  "Section_7": {
+    "eyebrow": "Global perspective",
+    "title": "Connecting brands across 5 markets",
+    "lead": "Our work and media perspectives connect with business audiences across India, North America, Europe, the Middle East, and Asia-Pacific.",
+    "mapAriaLabel": "Connections between {countries}",
+    "locations": {
+      "india": "India",
+      "unitedStates": "United States",
+      "unitedKingdom": "United Kingdom",
+      "uae": "UAE",
+      "philippines": "Philippines"
+    }
+  },
+  "Section_8": {
+    "eyebrow": "Knowledge & insights",
+    "title": "Explore ideas shaping modern marketing",
+    "description": "Practical perspectives on B2B growth, buyer intelligence and the changing world of marketing.",
+    "socialProof": "Explore ideas for the next era of B2B marketing",
+    "avatars": {
+      "jd": {
+        "fallback": "JD",
+        "src": "/home/section_8/avatar-1.jpg"
+      },
+      "sl": {
+        "fallback": "SL",
+        "src": "/home/section_8/avatar-2.jpg/"
+      },
+      "mv": {
+        "fallback": "MV",
+        "src": "/home/section_8/avatar-3.jpg"
+      }
+    },
+    "cards": {
+      "designFundamentals": {
+        "image": "/home/section_8/stripped-compressed-pink-themed-corporate-training-seminar.webp",
+        "invert": true,
+        "ctaLink": "#",
+        "tag": "B2B Marketing",
+        "title": "Understanding B2B Buyer Intent",
+        "subtitle": "Explore how buyer behaviour, account activity and multiple intent signals help marketing teams understand where prospects are in their decision-making journey.",
+        "imageAlt": "Marketing professionals exploring B2B buyer intelligence",
+        "ctaText": "Explore insights"
+      },
+      "advancedMotion": {
+        "image": "/home/section_8/stripped-compressed-vibrant-pink-collaborative-tech-office.webp",
+        "invert": true,
+        "ctaLink": "#",
+        "tag": "AI & Marketing",
+        "title": "AI in Modern B2B Marketing",
+        "subtitle": "Discover how artificial intelligence is influencing content creation, marketing intelligence, audience research and the way B2B brands connect with buyers.",
+        "imageAlt": "Marketing professional exploring AI-powered marketing",
+        "ctaText": "Explore insights"
+      }
+    }
+  },
+  "Section_9": {
+    "eyebrow": "Our media network",
+    "title": "Explore our media properties",
+    "cta": "Explore property",
+    "items": {
+      "alpineLodge": {
+        "id": "01",
+        "href": "/destinations/alpine-lodge",
+        "src": "/home/section_9/stripped-compressed-magenta-workshop-carpenter-at-work.webp",
+        "title": "CXO Tech Hub",
+        "location": "Technology & Leadership",
+        "description": "A platform exploring enterprise technology, business leadership, digital transformation and the ideas shaping modern organizations.",
+        "alt": "Technology and business leadership",
+        "stats": {
+          "elevation": {
+            "label": "Focus",
+            "value": "CXO"
+          },
+          "suites": {
+            "label": "Audience",
+            "value": "Leaders"
+          },
+          "rating": {
+            "label": "Coverage",
+            "value": "Global"
+          }
+        }
+      },
+      "desertOasis": {
+        "id": "02",
+        "href": "/destinations/desert-oasis",
+        "src": "/home/section_9/stripped-compressed-pink-themed-corporate-conference-room.webp",
+        "title": "Data Center Allianz",
+        "location": "Digital Infrastructure",
+        "description": "A focused destination for data center developments, cloud infrastructure, enterprise technology and the evolving digital ecosystem.",
+        "alt": "Digital infrastructure and data centers",
+        "stats": {
+          "area": {
+            "label": "Focus",
+            "value": "Data"
+          },
+          "villas": {
+            "label": "Sector",
+            "value": "Cloud"
+          },
+          "rating": {
+            "label": "Coverage",
+            "value": "Global"
+          }
+        }
+      },
+      "coastalVilla": {
+        "id": "03",
+        "href": "/destinations/coastal-villa",
+        "src": "/home/section_9/stripped_compressed_Modern Magenta Café Interior.png",
+        "title": "Digital Technologi",
+        "location": "Digital Innovation",
+        "description": "A platform covering emerging technologies, digital transformation, business innovation and developments across the technology landscape.",
+        "alt": "Digital technology and innovation",
+        "stats": {
+          "seaView": {
+            "label": "Focus",
+            "value": "360°"
+          },
+          "suites": {
+            "label": "Topics",
+            "value": "Tech"
+          },
+          "rating": {
+            "label": "Coverage",
+            "value": "Global"
+          }
+        }
+      },
+      "urbanLoft": {
+        "id": "04",
+        "href": "/destinations/urban-loft",
+        "src": "/home/section_9/the-blu-group-advertising-marketing-billboards-big-city-1160x662.jpg",
+        "title": "MarTech Avenue",
+        "location": "Marketing Technology",
+        "description": "A resource for marketing technology, automation, analytics and the tools transforming modern marketing teams and customer experiences.",
+        "alt": "Marketing technology and analytics",
+        "stats": {
+          "floor": {
+            "label": "Focus",
+            "value": "MarTech"
+          },
+          "space": {
+            "label": "Topics",
+            "value": "Growth"
+          },
+          "rating": {
+            "label": "Coverage",
+            "value": "Global"
+          }
+        }
+      }
+    }
+  },
+  "Section_10": {
+    "reviews": {
+      "eyebrow": "Our perspective",
+      "heading": "Ideas that move B2B marketing forward.",
+      "labels": {
+        "previous": "Previous insight",
+        "next": "Next insight",
+        "pin": "Show the insight from"
+      },
+      "stats": {
+        "reviews": "{count, plural, one {insight} other {insights}}",
+        "average": "perspective",
+        "countries": "{count, plural, one {market} other {markets}}"
+      },
+      "items": {
+        "london": {
+          "quote": "Relevant data gives marketing teams a clearer picture of the accounts and people they need to reach.",
+          "name": "B2B Marketing",
+          "role": "Audience Intelligence",
+          "company": "Revknew Media",
+          "city": "London"
+        },
+        "saoPaulo": {
+          "quote": "Strong content helps brands create useful conversations and build familiarity throughout the buyer journey.",
+          "name": "Content Strategy",
+          "role": "Brand Communication",
+          "company": "Revknew Media",
+          "city": "São Paulo"
+        },
+        "toronto": {
+          "quote": "Understanding account activity helps teams recognize meaningful patterns and make more informed marketing decisions.",
+          "name": "Account Intelligence",
+          "role": "B2B Data",
+          "company": "Revknew Media",
+          "city": "Toronto"
+        },
+        "sanFrancisco": {
+          "quote": "AI creates new possibilities for research, content development and more relevant marketing experiences.",
+          "name": "AI Marketing",
+          "role": "Marketing Innovation",
+          "company": "Revknew Media",
+          "city": "San Francisco"
+        },
+        "sydney": {
+          "quote": "A clear strategy connects audience understanding, relevant messaging and consistent campaign execution.",
+          "name": "Demand Generation",
+          "role": "Campaign Strategy",
+          "company": "Revknew Media",
+          "city": "Sydney"
+        },
+        "seoul": {
+          "quote": "Marketing and sales alignment starts with a shared understanding of the audience, the message and the opportunity.",
+          "name": "Sales Alignment",
+          "role": "Revenue Marketing",
+          "company": "Revknew Media",
+          "city": "Seoul"
+        },
+        "singapore": {
+          "quote": "Buyer intent becomes more useful when teams consider multiple signals instead of relying on one interaction.",
+          "name": "Buyer Intent",
+          "role": "Marketing Intelligence",
+          "company": "Revknew Media",
+          "city": "Singapore"
+        },
+        "mumbai": {
+          "quote": "Good reporting turns campaign activity into insights that help teams understand progress and identify opportunities.",
+          "name": "Marketing Analytics",
+          "role": "Data & Insights",
+          "company": "Revknew Media",
+          "city": "Mumbai"
+        },
+        "nairobi": {
+          "quote": "A well-defined audience gives every campaign a stronger foundation and makes communication more relevant.",
+          "name": "Audience Strategy",
+          "role": "B2B Marketing",
+          "company": "Revknew Media",
+          "city": "Nairobi"
+        },
+        "capeTown": {
+          "quote": "The future of B2B discovery is changing, making useful content and clear brand communication more important.",
+          "name": "GEO & Discovery",
+          "role": "Content Intelligence",
+          "company": "Revknew Media",
+          "city": "Cape Town"
+        }
+      }
+    },
+    "banner": {
+      "eyebrow": "Our philosophy",
+      "text": "Better insights, relevant content and connected campaigns. That is how B2B brands build meaningful growth."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions about how we work",
+      "lead": "A few answers about our approach to B2B marketing, data intelligence and campaign strategy.",
+      "stillHaveQuestion": "Still have a question? Talk to <link>our team</link>.",
+      "items": [
+        {
+          "question": "What does Revknew Media do?",
+          "answer": "Revknew Media works across B2B marketing, demand generation, account intelligence and media. We bring together audience insights, content strategy and campaign execution to help brands reach relevant business audiences and build stronger market visibility.",
+          "img": "/home/section_10/image-1.jpg"
+        },
+        {
+          "question": "Which industries do you work with?",
+          "answer": "Our focus includes technology, SaaS, FinTech, data centers, healthcare and other B2B sectors. We shape our approach around each market, its audience, buying journey and communication needs.",
+          "img": "/home/section_10/image-2.jpg"
+        },
+        {
+          "question": "What is demand generation?",
+          "answer": "Demand generation is the process of building awareness, interest and engagement among potential buyers. It combines content, campaigns, audience research and ongoing communication to support a stronger and more informed buying journey.",
+          "img": "/home/section_10/image-3.jpg"
+        },
+        {
+          "question": "How do you approach account intelligence?",
+          "answer": "Account intelligence brings together company information, audience profiles and relevant engagement signals. It helps marketing and sales teams understand target accounts, recognize potential interest and prioritize more relevant conversations.",
+          "img": "/home/section_10/image-4.jpg"
+        },
+        {
+          "question": "How do you measure campaign performance?",
+          "answer": "Campaign performance can be understood through audience reach, engagement, lead quality, conversions and pipeline contribution. We focus on the indicators that align with campaign objectives and provide useful direction for future optimization.",
+          "img": "/home/section_10/image-5.jpg"
+        }
+      ]
+    }
+  },
+  "CtaBanner": {
+    "desktopImage": "/home/cta/cta-banner-desktop.png",
+    "mobileImage": "/home/cta/cta-banner-mobile.png",
+    "title": "Ready to create a stronger B2B growth strategy?",
+    "text": "Tell us about your marketing goals and we’ll explore how data, content and campaigns can move your brand forward.",
+    "ctaLabel": "Let's connect",
+    "ctaHref": "#contact",
+    "avatarsAriaLabel": "Team avatars",
+    "avatars": [
+      {
+        "src": "/home/cta/avatar-1.jpg",
+        "alt": "Team avatar 1"
+      },
+      {
+        "src": "/home/cta/avatar-2.jpg",
+        "alt": "Team avatar 2"
+      },
+      {
+        "src": "/home/cta/avatar-3.jpg",
+        "alt": "Team avatar 3"
+      }
+    ],
+    "stat": {
+      "value": "5.3K",
+      "label": "B2B audience connections"
+    }
+  },
+  "NotFound": {
+    "code": "404",
+    "title": "Page Not Found",
+    "body": "The page you are looking for may have moved, changed its address, or is temporarily unavailable.",
+    "home": "Return Home",
+    "back": "Go Back"
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Please try again.",
+    "retry": "Try again"
+  },
+  "Footer": {
+    "homeAriaLabel": "Go to homepage",
+    "description": "B2B marketing, data intelligence and media solutions for brands building meaningful growth.",
+    "email": "njagani@revvknew.com",
+    "headings": {
+      "social": "Follow us",
+      "askAI": "Ask AI about us",
+      "mediaProperties": "Explore our media properties"
+    },
+    "navigation": {
+      "desktop": "Footer",
+      "mobile": "Footer mobile"
+    },
+    "linkGroups": {
+      "expertise": {
+        "title": "Expertise",
+        "links": {
+          "bantLeadGen": "B2B Lead Generation",
+          "executiveAppointments": "Account-Based Marketing",
+          "sqlGeneration": "Lead Qualification",
+          "contentSyndication": "Content Syndication",
+          "emailMarketing": "Email Marketing"
+        }
+      },
+      "methodologies": {
+        "title": "Methodologies",
+        "links": {
+          "paidSocialOptimization": "Marketing Intelligence",
+          "whiteLabelReporting": "Marketing Analytics",
+          "webinarAcceleration": "Webinar Marketing",
+          "inMarketMqlConversion": "Buyer Intent Strategy",
+          "abmAccountExpansion": "ABM Account Expansion"
+        }
+      },
+      "verticals": {
+        "title": "Industries",
+        "links": {
+          "technologySaas": "Technology & SaaS",
+          "fintechFinancialServices": "FinTech & Financial Services",
+          "lifeSciencesHealthcare": "Life Sciences & Healthcare",
+          "retailConsumerGoods": "Retail & Consumer Goods",
+          "manufacturingIndustrials": "Manufacturing & Industrials"
+        }
+      },
+      "company": {
+        "title": "Company",
+        "links": {
+          "ourStudio": "About Revknew",
+          "growthScience": "B2B Growth Insights",
+          "clientSuccessStories": "Our Media Network",
+          "roiValueTools": "Marketing Resources",
+          "complianceOutcomes": "Contact & Enquiries"
+        }
+      }
+    },
+    "socialLinks": {
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "x": "X",
+      "facebook": "Facebook",
+      "youtube": "YouTube"
+    },
+    "askAiLinks": {
+      "claude": "Claude",
+      "chatgpt": "ChatGPT",
+      "gemini": "Gemini"
+    },
+    "mediaProperties": {
+      "artificialIntelligenceInTech": "Artificial Intelligence in Tech",
+      "cxoTechHub": "CXO Tech Hub",
+      "dataCenterAllianz": "Data Center Allianz",
+      "digitalTechnologi": "Digital Technologi",
+      "finTechVire": "FinTech Vire",
+      "marTechAvenue": "MarTech Avenue"
+    },
+    "cookiePolicy": "Cookie Policy",
+    "privacyPolicy": "Privacy Policy",
+    "copyright": "© {year} Revknew Media. All rights reserved."
+  },
+  "Privacy": {
+    "meta": {
+      "title": "Privacy Policy | Revvknew",
+      "description": "How Revvknew collects, uses, shares and protects your personal information, and the choices you have."
+    },
+    "hero": {
+      "title": "Privacy Policy",
+      "subtitle": "What we collect, why we collect it, and how you stay in control of it.",
+      "updated": "Last updated: 10 December 2026"
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "current": "Privacy Policy"
+    },
+    "tocTitle": "On this page",
+    "intro": "Revvknew (\"we\", \"our\", \"us\") respects your privacy. This policy explains what personal information we collect when you visit our website or use our services, how we use it, who we share it with, and the rights you have over it. By using our website or services, you agree to the practices described here.",
+    "sections": [
+      {
+        "id": "information-we-collect",
+        "title": "Information we collect",
+        "paragraphs": [
+          "We collect two kinds of information: details you give us directly, and details that are collected automatically when you use our website."
+        ],
+        "subsections": [
+          {
+            "id": "information-you-provide",
+            "title": "Information you provide",
+            "paragraphs": [
+              "You may give us personal information when you create an account, request a demo, contact us, subscribe to updates or take part in a survey. This can include:"
+            ],
+            "items": [
+              {
+                "title": "Contact details:",
+                "text": "your name, email address, phone number and company name."
+              },
+              {
+                "title": "Account and billing details:",
+                "text": "login credentials, billing address and payment information. Card details are handled by our payment provider and are not stored on our servers."
+              },
+              {
+                "title": "Messages:",
+                "text": "anything you write to us through forms, email or chat, including attachments."
+              }
+            ]
+          },
+          {
+            "id": "information-collected-automatically",
+            "title": "Information collected automatically",
+            "paragraphs": [
+              "When you browse our website, we and our service providers automatically collect technical data that does not directly identify you, such as:"
+            ],
+            "items": [
+              {
+                "title": "Device and browser data:",
+                "text": "IP address, browser type, operating system, screen size and language."
+              },
+              {
+                "title": "Usage data:",
+                "text": "pages viewed, links clicked, referring website, and the date and time of each visit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "how-we-use-information",
+        "title": "How we use your information",
+        "paragraphs": ["We use the information we collect to:"],
+        "items": [
+          {
+            "title": "Provide our services:",
+            "text": "set up and manage your account, deliver what you ask for and process payments."
+          },
+          {
+            "title": "Communicate with you:",
+            "text": "answer your questions, send service notices and, where you have agreed, share product updates and offers."
+          },
+          {
+            "title": "Improve Revvknew:",
+            "text": "understand how the website is used so we can fix problems and build better features."
+          },
+          {
+            "title": "Keep things safe:",
+            "text": "detect, prevent and respond to fraud, abuse and technical issues."
+          },
+          {
+            "title": "Meet legal obligations:",
+            "text": "comply with applicable laws, tax rules and lawful requests from authorities."
+          }
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Cookies and similar technologies",
+        "paragraphs": [
+          "We use cookies and similar technologies to keep the website working, remember your choices and, with your permission, measure usage and marketing campaigns. Necessary cookies are always on because the site cannot work without them. Analytics and marketing cookies are only set if you allow them.",
+          "You can change your mind at any time. Your choice is saved in your browser, so clearing your browser data will bring the banner back."
+        ],
+        "cookieButton": "Cookie settings"
+      },
+      {
+        "id": "sharing",
+        "title": "How we share your information",
+        "paragraphs": [
+          "We do not sell your personal information. We share it only in these cases:"
+        ],
+        "items": [
+          {
+            "title": "Service providers:",
+            "text": "trusted companies that help us run Revvknew, such as hosting, analytics, customer support and payment processing. They may use your data only to provide services to us."
+          },
+          {
+            "title": "Legal reasons:",
+            "text": "when the law, a court order or a valid government request requires it, or when we need to protect our rights, users or the public."
+          },
+          {
+            "title": "Business changes:",
+            "text": "if Revvknew is involved in a merger, acquisition or sale of assets, your information may be transferred. We will tell you before it becomes subject to a different privacy policy."
+          },
+          {
+            "title": "With your consent:",
+            "text": "in any other situation, we will ask you first."
+          }
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "How long we keep your information",
+        "paragraphs": [
+          "We keep personal information only for as long as we need it for the purposes in this policy, including to meet legal, accounting and reporting requirements. When we no longer need it, we delete it or anonymise it. Account data is removed after you close your account, except where we must keep certain records, such as invoices, for longer under the law."
+        ]
+      },
+      {
+        "id": "security",
+        "title": "How we protect your information",
+        "paragraphs": [
+          "We use technical and organisational safeguards to protect your information, including encryption in transit, access controls and regular security reviews. No online service can be completely secure, so we cannot guarantee absolute security. If a breach affects your personal information, we will notify you and the relevant authorities as the law requires."
+        ]
+      },
+      {
+        "id": "your-rights",
+        "title": "Your rights and choices",
+        "paragraphs": ["Depending on where you live, you may have the right to:"],
+        "items": [
+          {
+            "title": "Access:",
+            "text": "ask for a copy of the personal information we hold about you."
+          },
+          {
+            "title": "Correct:",
+            "text": "ask us to fix information that is inaccurate or incomplete."
+          },
+          {
+            "title": "Delete:",
+            "text": "ask us to erase your information, unless we have a legal reason to keep it."
+          },
+          {
+            "title": "Withdraw consent:",
+            "text": "stop us from using your information where we rely on your consent, including unsubscribing from marketing emails at any time."
+          },
+          {
+            "title": "Complain:",
+            "text": "raise a concern with us or with your local data protection authority."
+          }
+        ]
+      },
+      {
+        "id": "children",
+        "title": "Children's privacy",
+        "paragraphs": [
+          "Our services are not directed to children under 18, and we do not knowingly collect their personal information. If you believe a child has given us personal information, contact us and we will delete it."
+        ]
+      },
+      {
+        "id": "international-transfers",
+        "title": "International data transfers",
+        "paragraphs": [
+          "Our service providers may process your information in countries other than your own. When we transfer data across borders, we take steps to make sure it stays protected in line with this policy and applicable law."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Changes to this policy",
+        "paragraphs": [
+          "We may update this policy from time to time. When we make an important change, we will update the date at the top of this page and, where appropriate, notify you by email or on the website. Please review this page now and then to stay informed."
+        ]
+      }
+    ],
+    "contact": {
+      "title": "Contact us",
+      "text": "If you have questions about this policy or want to use any of your rights, get in touch and we will reply as soon as we can.",
+      "email": "privacy@revvknew.com",
+      "phone": "+91 00000 00000",
+      "phoneRaw": "+910000000000",
+      "address": "Revvknew, Pune, Maharashtra, India"
+    },
+    "help": {
+      "title": "Need help?",
+      "text": "Our team can walk you through this policy and your options.",
+      "cta": "Contact support",
+      "href": "/contact"
+    }
+  },
+  "Cookies": {
+    "meta": {
+      "title": "Cookie Policy | Revvknew",
+      "description": "Which cookies and similar technologies Revvknew uses, why we use them, and how you can control them."
+    },
+    "hero": {
+      "title": "Cookie Policy",
+      "subtitle": "What we store in your browser, why, and how to change your mind.",
+      "updated": "Last updated: 10 December 2026"
+    },
+    "breadcrumb": {
+      "home": "Home",
+      "current": "Cookie Policy"
+    },
+    "tocTitle": "On this page",
+    "intro": "This policy explains how Revvknew (\"we\", \"our\", \"us\") uses cookies and similar technologies on our website. It lists what we use, what each one does and how long it lasts, so you can decide what to allow.",
+    "related": {
+      "text": "For how we handle personal information more broadly, read our",
+      "cta": "Privacy Policy.",
+      "href": "/privacy"
+    },
+    "columns": {
+      "name": "Name",
+      "purpose": "Purpose",
+      "duration": "Duration"
+    },
+    "sections": [
+      {
+        "id": "what-are-cookies",
+        "title": "What cookies are",
+        "paragraphs": [
+          "Cookies are small text files that a website saves in your browser. They let the site remember you between pages and visits, for example your language or whether you have signed in.",
+          "We also use similar technologies, such as local storage, which keeps small pieces of data in your browser in the same way. In this policy, \"cookies\" covers both."
+        ]
+      },
+      {
+        "id": "why-we-use-cookies",
+        "title": "Why we use cookies",
+        "paragraphs": ["We use cookies to:"],
+        "items": [
+          {
+            "title": "Keep the website working:",
+            "text": "remember your language, theme and cookie choices, and keep our services secure."
+          },
+          {
+            "title": "Understand usage:",
+            "text": "see which pages are visited and how features are used, so we can improve Revvknew."
+          },
+          {
+            "title": "Measure campaigns:",
+            "text": "find out which of our marketing efforts brought you here."
+          }
+        ]
+      },
+      {
+        "id": "types-of-cookies",
+        "title": "Cookies we use",
+        "paragraphs": [
+          "We group cookies into three categories. Necessary cookies are always on. Analytics and marketing cookies are only set after you allow them."
+        ],
+        "categories": [
+          {
+            "id": "necessary-cookies",
+            "title": "Necessary",
+            "description": "Needed for the website to work. You cannot switch these off.",
+            "status": "Always on",
+            "cookies": [
+              {
+                "name": "cookie-consent",
+                "purpose": "Remembers the cookie choices you made in the banner.",
+                "duration": "Until you clear browser data"
+              },
+              {
+                "name": "NEXT_LOCALE",
+                "purpose": "Remembers the language you selected.",
+                "duration": "1 year"
+              },
+              {
+                "name": "theme",
+                "purpose": "Remembers whether you prefer light or dark mode.",
+                "duration": "Until you clear browser data"
+              }
+            ]
+          },
+          {
+            "id": "analytics-cookies",
+            "title": "Analytics",
+            "description": "Help us understand how visitors use the website. The data is aggregated.",
+            "status": "Only with your permission",
+            "cookies": [
+              {
+                "name": "_ga",
+                "purpose": "Distinguishes visitors so usage can be counted accurately.",
+                "duration": "2 years"
+              },
+              {
+                "name": "_ga_*",
+                "purpose": "Keeps session state for our analytics reports.",
+                "duration": "2 years"
+              }
+            ]
+          },
+          {
+            "id": "marketing-cookies",
+            "title": "Marketing",
+            "description": "Help us measure which campaigns brought you to Revvknew.",
+            "status": "Only with your permission",
+            "cookies": [
+              {
+                "name": "_fbp",
+                "purpose": "Attributes visits to our advertising campaigns.",
+                "duration": "3 months"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "third-party-cookies",
+        "title": "Third-party cookies",
+        "paragraphs": [
+          "Some cookies are set by companies we work with, such as our analytics and advertising providers. These companies have their own privacy policies, and we do not control how they use the data they collect. We only load their cookies after you give permission."
+        ]
+      },
+      {
+        "id": "manage-cookies",
+        "title": "How to manage cookies",
+        "paragraphs": [
+          "You can change your cookie choices at any time with the button below. Your choice applies to the browser you are using now.",
+          "You can also block or delete cookies in your browser settings. If you block necessary cookies, parts of the website may stop working, and you may be asked for your choices again on your next visit."
+        ],
+        "cookieButton": "Cookie settings"
+      },
+      {
+        "id": "changes",
+        "title": "Changes to this policy",
+        "paragraphs": [
+          "We may update this policy when we change the cookies we use or when the law changes. When we make an important change, we will update the date at the top of this page and ask for your consent again where required."
+        ]
+      }
+    ],
+    "contact": {
+      "title": "Contact us",
+      "text": "If you have questions about how we use cookies, email us and we will reply as soon as we can.",
+      "email": "privacy@revvknew.com"
+    },
+    "help": {
+      "title": "Change your choices",
+      "text": "You can update which cookies we use whenever you like.",
+      "button": "Cookie settings",
+      "cta": "Contact support",
+      "href": "/contact"
+    }
+  },
+  "About": {
+    "section_1": {
+      "badge": "Our clients",
+      "title_1": "We help growing companies",
+      "title_2": "and the teams behind them",
+      "title_3": "turn good ideas into work that lasts.",
+      "description": "From first strategy workshop to launch and beyond, we stay close to the people using what we build. Here is what that has meant for a few of our clients.",
+      "testimonials": [
+        {
+          "quote": "They understood our business quickly and delivered a site that our sales team actually uses every day.",
+          "name": "Aisha Khan",
+          "role": "Marketing Director, Northwind"
+        },
+        {
+          "quote": "Clear communication, honest timelines and a final product that looked even better than the mockups.",
+          "name": "Rahul Mehta",
+          "role": "Founder, Brightpath"
+        }
+      ],
+      "results": [
+        {
+          "value": "80%",
+          "label": "less time spent on manual tasks",
+          "isIncrease": false,
+          "client": "Client A"
+        },
+        {
+          "value": "30%",
+          "label": "lower support costs",
+          "isIncrease": false,
+          "client": "Client B"
+        },
+        {
+          "value": "45%",
+          "label": "more qualified leads",
+          "isIncrease": true,
+          "client": "Client C"
+        },
+        {
+          "value": "$100K",
+          "label": "saved per year",
+          "isIncrease": true,
+          "client": "Client D"
+        }
+      ]
+    },
+    "section_2": {
+      "eyebrow": "Our media network",
+      "title": "Ideas and insights across industries",
+      "description": "A network of focused media platforms sharing perspectives on technology, leadership and emerging business trends.",
+      "cta": "Explore platform",
+      "featured": {
+        "company": "CXO Tech Hub",
+        "logo": "/footer/propertylogos/cxotechhub.svg",
+        "image": "/home/section_6/anthony-rosset-5r5554u-mho-unsplash.webp",
+        "link": "https://example.com",
+        "tags": "Technology / Business Leadership",
+        "title": "Technology insights for modern leaders.",
+        "subtitle": "Exploring innovation, leadership and enterprise technology."
+      },
+      "items": {
+        "dataCenterAllianz": {
+          "company": "Data Center Allianz",
+          "logo": "/footer/propertylogos/datacenterallianz.svg",
+          "image": "",
+          "link": "https://example.com",
+          "tags": "Data Centers / Digital Infrastructure",
+          "title": "Inside the future of digital infrastructure.",
+          "subtitle": "Exploring data centers, cloud and infrastructure trends."
+        },
+        "digitalTechnologi": {
+          "company": "Digital Technologi",
+          "logo": "/footer/propertylogos/digitaltechnologi.svg",
+          "image": "",
+          "link": "https://example.com",
+          "tags": "Digital Innovation / Emerging Technology",
+          "title": "Ideas shaping the digital business landscape.",
+          "subtitle": "Understanding technology and its business impact."
+        }
+      }
+    },
+    "section_3": {
+      "badge": "Work with us",
+      "title": "Have a project in mind? Let's talk.",
+      "description": "Tell us what you are working on and we will reply within one working day with next steps. The first conversation is free and there is no obligation.",
+      "primary_label": "Start a project",
+      "primary_href": "/contact",
+      "secondary_label": "Book a call",
+      "secondary_href": "tel:+910000000000",
+      "email": "hello@yourcompany.com",
+      "phone": "+91 00000 00000",
+      "hours": "Monday to Friday, 10:00 to 18:00 IST"
+    },
+    "section_4": {
+      "eyebrow": "Who we are",
+      "title": "We design and build brands that people remember.",
+      "description_1": "We are an independent studio of strategists, designers and engineers. We help ambitious companies turn a clear idea into a brand, a website or a product that works.",
+      "description_2": "Every project starts with listening. We learn how your business runs, who you serve and what sets you apart, then we shape the work around those answers. Small senior team, direct communication, no surprises.",
+      "pillars": ["Brand strategy", "Web design", "Development", "Content"],
+      "image_alt": "Our team working together in the studio",
+      "badge_value": "Since 2014",
+      "badge_label": "Working with startups and established brands",
+      "cta_label": "Start a project",
+      "cta_href": "/contact",
+      "stats": [
+        { "value": "10+", "label": "Years of experience" },
+        { "value": "250+", "label": "Projects delivered" },
+        { "value": "100+", "label": "Brands served" },
+        { "value": "30%", "label": "Average rise in engagement" }
+      ]
+    }
+  }
+}

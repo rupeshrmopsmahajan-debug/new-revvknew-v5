@@ -1,0 +1,94 @@
+@utility bg-primary-soft {
+  background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+}
+
+:root {
+  --header-h: 5rem;
+  --header-h-lg: 5.25rem;
+}
+
+@layer components {
+  .panel-eyebrow {
+    @apply mb-4 text-xs font-medium tracking-wider text-muted-foreground uppercase;
+  }
+
+  .panel-item {
+    @apply -mx-2 flex items-start gap-3 rounded-lg p-2 transition-colors duration-200 hover:bg-primary-soft focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none;
+  }
+
+  .panel-title {
+    @apply block text-sm leading-tight font-medium text-foreground transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none;
+  }
+
+  .panel-desc {
+    @apply mt-1 block text-xs leading-snug text-muted-foreground transition-colors duration-200 group-hover:text-foreground/70 motion-reduce:transition-none;
+  }
+
+  .panel-icon {
+    @apply flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none;
+  }
+
+  .panel-strip {
+    @apply flex flex-col gap-3 rounded-xl border border-border bg-card px-5 py-4 shadow-sm transition-[background-color,border-color] duration-200 ease-out hover:border-foreground/20 hover:bg-primary-soft focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none;
+  }
+
+  .panel-footer {
+    @apply flex flex-wrap gap-3 border-t border-border pt-6;
+  }
+
+  .panel-card {
+    @apply block overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm transition-[box-shadow,border-color,transform] duration-300 ease-out hover:border-foreground/20 hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transform-none motion-reduce:transition-none;
+  }
+
+  .panel-card-title {
+    @apply text-base leading-snug font-semibold text-card-foreground;
+  }
+
+  .panel-card-desc {
+    @apply mt-1 text-sm leading-snug text-muted-foreground;
+  }
+
+  .panel-thumb {
+    @apply overflow-hidden bg-muted;
+  }
+
+  .panel-card-img {
+    @apply size-full object-cover transition-transform duration-700 ease-out motion-reduce:transform-none motion-reduce:transition-none;
+  }
+
+  .panel-cta {
+    @apply flex w-fit items-center gap-2 text-xs font-medium text-foreground [&>svg]:transition-transform [&>svg]:duration-200 group-hover:[&>svg]:translate-x-0.5 motion-reduce:[&>svg]:transform-none;
+  }
+
+  .panel-cta-icon {
+    @apply flex size-5 items-center justify-center rounded-full border border-border bg-background transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none;
+  }
+
+  .panel-media {
+    @apply relative isolate flex min-h-72 flex-col justify-end overflow-hidden rounded-xl bg-linear-to-br from-primary to-neutral-900 p-5 shadow-md transition-[box-shadow,transform] duration-300 ease-out hover:shadow-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transform-none motion-reduce:transition-none;
+  }
+
+  .panel-media-img {
+    @apply absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-out motion-reduce:transform-none motion-reduce:transition-none;
+  }
+
+  .panel-media-overlay {
+    @apply absolute inset-0 -z-10 bg-linear-to-t from-black/75 via-black/25 to-transparent;
+  }
+
+  .panel-media-title {
+    @apply text-lg leading-snug font-semibold text-white;
+  }
+
+  .panel-media-desc {
+    @apply mt-1 text-sm text-white/80;
+  }
+
+  .panel-media-cta {
+    @apply mt-4 flex w-fit items-center gap-2 text-sm font-medium text-white;
+  }
+
+  .panel-media-cta-icon {
+    @apply flex size-5 items-center justify-center rounded-full bg-white/90 text-neutral-900 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none;
+  }
+}

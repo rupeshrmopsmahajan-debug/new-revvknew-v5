@@ -1,0 +1,141 @@
+.sv {
+  --sv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sv[data-play='false'] .sv-once,
+.sv[data-play='false'] .sv-loop,
+.sv[data-loop='false'] .sv-loop {
+  animation-play-state: paused;
+}
+
+.sv .sv-fb {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sv-ring-arc {
+  stroke-dasharray: 100;
+  stroke-dashoffset: var(--offset, 15);
+  animation: sv-ring-fill 1.2s var(--sv-ease) backwards;
+}
+@keyframes sv-ring-fill {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: var(--offset, 15);
+  }
+}
+
+.sv-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: sv-bar-grow 0.8s var(--sv-ease) backwards;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+@keyframes sv-bar-grow {
+  0% {
+    transform: scaleY(0);
+  }
+  70% {
+    transform: scaleY(1.12);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.sv-spark-line {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+  animation: sv-draw 1.4s var(--sv-ease) backwards;
+}
+@keyframes sv-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sv-spark-area {
+  animation: sv-fade 0.9s ease-out 0.7s backwards;
+}
+@keyframes sv-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sv-spark-node {
+  animation: sv-pop 0.4s var(--sv-ease) backwards;
+  animation-delay: calc(0.5s + var(--i) * 0.35s);
+}
+.sv-spark-dot {
+  animation: sv-pop 0.4s var(--sv-ease) 1.3s backwards;
+}
+@keyframes sv-pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.sv-spark-pulse {
+  opacity: 0;
+  animation: sv-glow 3s ease-out 1.7s infinite;
+}
+@keyframes sv-glow {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  60%,
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.sv-sonar {
+  opacity: 0;
+  vector-effect: non-scaling-stroke;
+  animation: sv-sonar 2.5s ease-out infinite;
+}
+.sv-sonar-2 {
+  animation-delay: 1.25s;
+}
+.sv-sonar-globe {
+  --sv-scale: 1.95;
+}
+.sv-sonar-nodes {
+  --sv-scale: 5;
+}
+@keyframes sv-sonar {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(var(--sv-scale, 2));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv *,
+  .sv-spark-pulse,
+  .sv-sonar {
+    animation: none !important;
+  }
+  .sv-sonar,
+  .sv-spark-pulse {
+    opacity: 0;
+  }
+}
