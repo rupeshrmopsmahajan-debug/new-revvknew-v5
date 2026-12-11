@@ -398,8 +398,10 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   CookieConsent: 'CookieConsent',
-  ToolCategory: 'ToolCategory',
-  Tool: 'Tool'
+  Tool: 'Tool',
+  Popup: 'Popup',
+  PopupEvent: 'PopupEvent',
+  PopupLead: 'PopupLead'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -415,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cookieConsent" | "toolCategory" | "tool"
+    modelProps: "cookieConsent" | "tool" | "popup" | "popupEvent" | "popupLead"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -493,80 +495,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    ToolCategory: {
-      payload: Prisma.$ToolCategoryPayload<ExtArgs>
-      fields: Prisma.ToolCategoryFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.ToolCategoryFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolCategoryPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.ToolCategoryFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolCategoryPayload>
-        }
-        findFirst: {
-          args: Prisma.ToolCategoryFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolCategoryPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.ToolCategoryFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolCategoryPayload>
-        }
-        findMany: {
-          args: Prisma.ToolCategoryFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolCategoryPayload>[]
-        }
-        create: {
-          args: Prisma.ToolCategoryCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolCategoryPayload>
-        }
-        createMany: {
-          args: Prisma.ToolCategoryCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.ToolCategoryCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolCategoryPayload>[]
-        }
-        delete: {
-          args: Prisma.ToolCategoryDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolCategoryPayload>
-        }
-        update: {
-          args: Prisma.ToolCategoryUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolCategoryPayload>
-        }
-        deleteMany: {
-          args: Prisma.ToolCategoryDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.ToolCategoryUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ToolCategoryUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolCategoryPayload>[]
-        }
-        upsert: {
-          args: Prisma.ToolCategoryUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ToolCategoryPayload>
-        }
-        aggregate: {
-          args: Prisma.ToolCategoryAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateToolCategory>
-        }
-        groupBy: {
-          args: Prisma.ToolCategoryGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ToolCategoryGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.ToolCategoryCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ToolCategoryCountAggregateOutputType> | number
-        }
-      }
-    }
     Tool: {
       payload: Prisma.$ToolPayload<ExtArgs>
       fields: Prisma.ToolFieldRefs
@@ -641,6 +569,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Popup: {
+      payload: Prisma.$PopupPayload<ExtArgs>
+      fields: Prisma.PopupFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PopupFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PopupFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupPayload>
+        }
+        findFirst: {
+          args: Prisma.PopupFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PopupFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupPayload>
+        }
+        findMany: {
+          args: Prisma.PopupFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupPayload>[]
+        }
+        create: {
+          args: Prisma.PopupCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupPayload>
+        }
+        createMany: {
+          args: Prisma.PopupCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PopupCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupPayload>[]
+        }
+        delete: {
+          args: Prisma.PopupDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupPayload>
+        }
+        update: {
+          args: Prisma.PopupUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupPayload>
+        }
+        deleteMany: {
+          args: Prisma.PopupDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PopupUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PopupUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupPayload>[]
+        }
+        upsert: {
+          args: Prisma.PopupUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupPayload>
+        }
+        aggregate: {
+          args: Prisma.PopupAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePopup>
+        }
+        groupBy: {
+          args: Prisma.PopupGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PopupGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PopupCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PopupCountAggregateOutputType> | number
+        }
+      }
+    }
+    PopupEvent: {
+      payload: Prisma.$PopupEventPayload<ExtArgs>
+      fields: Prisma.PopupEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PopupEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PopupEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupEventPayload>
+        }
+        findFirst: {
+          args: Prisma.PopupEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PopupEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupEventPayload>
+        }
+        findMany: {
+          args: Prisma.PopupEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupEventPayload>[]
+        }
+        create: {
+          args: Prisma.PopupEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupEventPayload>
+        }
+        createMany: {
+          args: Prisma.PopupEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PopupEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupEventPayload>[]
+        }
+        delete: {
+          args: Prisma.PopupEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupEventPayload>
+        }
+        update: {
+          args: Prisma.PopupEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.PopupEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PopupEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PopupEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.PopupEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupEventPayload>
+        }
+        aggregate: {
+          args: Prisma.PopupEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePopupEvent>
+        }
+        groupBy: {
+          args: Prisma.PopupEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PopupEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PopupEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PopupEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    PopupLead: {
+      payload: Prisma.$PopupLeadPayload<ExtArgs>
+      fields: Prisma.PopupLeadFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PopupLeadFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupLeadPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PopupLeadFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupLeadPayload>
+        }
+        findFirst: {
+          args: Prisma.PopupLeadFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupLeadPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PopupLeadFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupLeadPayload>
+        }
+        findMany: {
+          args: Prisma.PopupLeadFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupLeadPayload>[]
+        }
+        create: {
+          args: Prisma.PopupLeadCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupLeadPayload>
+        }
+        createMany: {
+          args: Prisma.PopupLeadCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PopupLeadCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupLeadPayload>[]
+        }
+        delete: {
+          args: Prisma.PopupLeadDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupLeadPayload>
+        }
+        update: {
+          args: Prisma.PopupLeadUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupLeadPayload>
+        }
+        deleteMany: {
+          args: Prisma.PopupLeadDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PopupLeadUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PopupLeadUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupLeadPayload>[]
+        }
+        upsert: {
+          args: Prisma.PopupLeadUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PopupLeadPayload>
+        }
+        aggregate: {
+          args: Prisma.PopupLeadAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePopupLead>
+        }
+        groupBy: {
+          args: Prisma.PopupLeadGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PopupLeadGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PopupLeadCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PopupLeadCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -692,27 +842,57 @@ export const CookieConsentScalarFieldEnum = {
 export type CookieConsentScalarFieldEnum = (typeof CookieConsentScalarFieldEnum)[keyof typeof CookieConsentScalarFieldEnum]
 
 
-export const ToolCategoryScalarFieldEnum = {
-  id: 'id',
-  slug: 'slug',
-  name: 'name',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ToolCategoryScalarFieldEnum = (typeof ToolCategoryScalarFieldEnum)[keyof typeof ToolCategoryScalarFieldEnum]
-
-
 export const ToolScalarFieldEnum = {
   id: 'id',
+  name: 'name',
   slug: 'slug',
+  category: 'category',
   data: 'data',
-  categoryId: 'categoryId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ToolScalarFieldEnum = (typeof ToolScalarFieldEnum)[keyof typeof ToolScalarFieldEnum]
+
+
+export const PopupScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  imageUrl: 'imageUrl',
+  redirectUrl: 'redirectUrl',
+  size: 'size',
+  hasForm: 'hasForm',
+  isActive: 'isActive',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PopupScalarFieldEnum = (typeof PopupScalarFieldEnum)[keyof typeof PopupScalarFieldEnum]
+
+
+export const PopupEventScalarFieldEnum = {
+  id: 'id',
+  popupId: 'popupId',
+  type: 'type',
+  visitorId: 'visitorId',
+  createdAt: 'createdAt'
+} as const
+
+export type PopupEventScalarFieldEnum = (typeof PopupEventScalarFieldEnum)[keyof typeof PopupEventScalarFieldEnum]
+
+
+export const PopupLeadScalarFieldEnum = {
+  id: 'id',
+  popupId: 'popupId',
+  workEmail: 'workEmail',
+  jobTitle: 'jobTitle',
+  createdAt: 'createdAt'
+} as const
+
+export type PopupLeadScalarFieldEnum = (typeof PopupLeadScalarFieldEnum)[keyof typeof PopupLeadScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -783,13 +963,6 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
 
 
 /**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -804,9 +977,23 @@ export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
 
 
 /**
- * Reference to a field of type 'Float'
+ * Reference to a field of type 'PopupSize'
  */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+export type EnumPopupSizeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PopupSize'>
+    
+
+
+/**
+ * Reference to a field of type 'PopupEventType'
+ */
+export type EnumPopupEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PopupEventType'>
+    
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
     
 
 /**
@@ -961,8 +1148,10 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   cookieConsent?: Prisma.CookieConsentOmit
-  toolCategory?: Prisma.ToolCategoryOmit
   tool?: Prisma.ToolOmit
+  popup?: Prisma.PopupOmit
+  popupEvent?: Prisma.PopupEventOmit
+  popupLead?: Prisma.PopupLeadOmit
 }
 
 /* Types for Logging */

@@ -20,80 +20,64 @@ export type ToolModel = runtime.Types.Result.DefaultSelection<Prisma.$ToolPayloa
 
 export type AggregateTool = {
   _count: ToolCountAggregateOutputType | null
-  _avg: ToolAvgAggregateOutputType | null
-  _sum: ToolSumAggregateOutputType | null
   _min: ToolMinAggregateOutputType | null
   _max: ToolMaxAggregateOutputType | null
 }
 
-export type ToolAvgAggregateOutputType = {
-  id: number | null
-  categoryId: number | null
-}
-
-export type ToolSumAggregateOutputType = {
-  id: number | null
-  categoryId: number | null
-}
-
 export type ToolMinAggregateOutputType = {
-  id: number | null
+  id: string | null
+  name: string | null
   slug: string | null
-  categoryId: number | null
+  category: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type ToolMaxAggregateOutputType = {
-  id: number | null
+  id: string | null
+  name: string | null
   slug: string | null
-  categoryId: number | null
+  category: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type ToolCountAggregateOutputType = {
   id: number
+  name: number
   slug: number
+  category: number
   data: number
-  categoryId: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
 
-export type ToolAvgAggregateInputType = {
-  id?: true
-  categoryId?: true
-}
-
-export type ToolSumAggregateInputType = {
-  id?: true
-  categoryId?: true
-}
-
 export type ToolMinAggregateInputType = {
   id?: true
+  name?: true
   slug?: true
-  categoryId?: true
+  category?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type ToolMaxAggregateInputType = {
   id?: true
+  name?: true
   slug?: true
-  categoryId?: true
+  category?: true
   createdAt?: true
   updatedAt?: true
 }
 
 export type ToolCountAggregateInputType = {
   id?: true
+  name?: true
   slug?: true
+  category?: true
   data?: true
-  categoryId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -137,18 +121,6 @@ export type ToolAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: ToolAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: ToolSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: ToolMinAggregateInputType
@@ -179,22 +151,19 @@ export type ToolGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: ToolCountAggregateInputType | true
-  _avg?: ToolAvgAggregateInputType
-  _sum?: ToolSumAggregateInputType
   _min?: ToolMinAggregateInputType
   _max?: ToolMaxAggregateInputType
 }
 
 export type ToolGroupByOutputType = {
-  id: number
+  id: string
+  name: string
   slug: string
+  category: string
   data: runtime.JsonValue
-  categoryId: number
   createdAt: Date
   updatedAt: Date
   _count: ToolCountAggregateOutputType | null
-  _avg: ToolAvgAggregateOutputType | null
-  _sum: ToolSumAggregateOutputType | null
   _min: ToolMinAggregateOutputType | null
   _max: ToolMaxAggregateOutputType | null
 }
@@ -218,355 +187,215 @@ export type ToolWhereInput = {
   AND?: Prisma.ToolWhereInput | Prisma.ToolWhereInput[]
   OR?: Prisma.ToolWhereInput[]
   NOT?: Prisma.ToolWhereInput | Prisma.ToolWhereInput[]
-  id?: Prisma.IntFilter<"Tool"> | number
+  id?: Prisma.StringFilter<"Tool"> | string
+  name?: Prisma.StringFilter<"Tool"> | string
   slug?: Prisma.StringFilter<"Tool"> | string
+  category?: Prisma.StringFilter<"Tool"> | string
   data?: Prisma.JsonFilter<"Tool">
-  categoryId?: Prisma.IntFilter<"Tool"> | number
   createdAt?: Prisma.DateTimeFilter<"Tool"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Tool"> | Date | string
-  category?: Prisma.XOR<Prisma.ToolCategoryScalarRelationFilter, Prisma.ToolCategoryWhereInput>
 }
 
 export type ToolOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   data?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  category?: Prisma.ToolCategoryOrderByWithRelationInput
 }
 
 export type ToolWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   slug?: string
   AND?: Prisma.ToolWhereInput | Prisma.ToolWhereInput[]
   OR?: Prisma.ToolWhereInput[]
   NOT?: Prisma.ToolWhereInput | Prisma.ToolWhereInput[]
+  name?: Prisma.StringFilter<"Tool"> | string
+  category?: Prisma.StringFilter<"Tool"> | string
   data?: Prisma.JsonFilter<"Tool">
-  categoryId?: Prisma.IntFilter<"Tool"> | number
   createdAt?: Prisma.DateTimeFilter<"Tool"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Tool"> | Date | string
-  category?: Prisma.XOR<Prisma.ToolCategoryScalarRelationFilter, Prisma.ToolCategoryWhereInput>
 }, "id" | "slug">
 
 export type ToolOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   data?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ToolCountOrderByAggregateInput
-  _avg?: Prisma.ToolAvgOrderByAggregateInput
   _max?: Prisma.ToolMaxOrderByAggregateInput
   _min?: Prisma.ToolMinOrderByAggregateInput
-  _sum?: Prisma.ToolSumOrderByAggregateInput
 }
 
 export type ToolScalarWhereWithAggregatesInput = {
   AND?: Prisma.ToolScalarWhereWithAggregatesInput | Prisma.ToolScalarWhereWithAggregatesInput[]
   OR?: Prisma.ToolScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ToolScalarWhereWithAggregatesInput | Prisma.ToolScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Tool"> | number
+  id?: Prisma.StringWithAggregatesFilter<"Tool"> | string
+  name?: Prisma.StringWithAggregatesFilter<"Tool"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Tool"> | string
+  category?: Prisma.StringWithAggregatesFilter<"Tool"> | string
   data?: Prisma.JsonWithAggregatesFilter<"Tool">
-  categoryId?: Prisma.IntWithAggregatesFilter<"Tool"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Tool"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Tool"> | Date | string
 }
 
 export type ToolCreateInput = {
+  id?: string
+  name: string
   slug: string
+  category: string
   data: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
-  category: Prisma.ToolCategoryCreateNestedOneWithoutToolsInput
 }
 
 export type ToolUncheckedCreateInput = {
-  id?: number
+  id?: string
+  name: string
   slug: string
+  category: string
   data: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  categoryId: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ToolUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  category?: Prisma.ToolCategoryUpdateOneRequiredWithoutToolsNestedInput
 }
 
 export type ToolUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ToolCreateManyInput = {
-  id?: number
+  id?: string
+  name: string
   slug: string
+  category: string
   data: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  categoryId: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ToolUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ToolUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ToolListRelationFilter = {
-  every?: Prisma.ToolWhereInput
-  some?: Prisma.ToolWhereInput
-  none?: Prisma.ToolWhereInput
-}
-
-export type ToolOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
 export type ToolCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   data?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
-export type ToolAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
-}
-
 export type ToolMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type ToolMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type ToolSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
-}
-
-export type ToolCreateNestedManyWithoutCategoryInput = {
-  create?: Prisma.XOR<Prisma.ToolCreateWithoutCategoryInput, Prisma.ToolUncheckedCreateWithoutCategoryInput> | Prisma.ToolCreateWithoutCategoryInput[] | Prisma.ToolUncheckedCreateWithoutCategoryInput[]
-  connectOrCreate?: Prisma.ToolCreateOrConnectWithoutCategoryInput | Prisma.ToolCreateOrConnectWithoutCategoryInput[]
-  createMany?: Prisma.ToolCreateManyCategoryInputEnvelope
-  connect?: Prisma.ToolWhereUniqueInput | Prisma.ToolWhereUniqueInput[]
-}
-
-export type ToolUncheckedCreateNestedManyWithoutCategoryInput = {
-  create?: Prisma.XOR<Prisma.ToolCreateWithoutCategoryInput, Prisma.ToolUncheckedCreateWithoutCategoryInput> | Prisma.ToolCreateWithoutCategoryInput[] | Prisma.ToolUncheckedCreateWithoutCategoryInput[]
-  connectOrCreate?: Prisma.ToolCreateOrConnectWithoutCategoryInput | Prisma.ToolCreateOrConnectWithoutCategoryInput[]
-  createMany?: Prisma.ToolCreateManyCategoryInputEnvelope
-  connect?: Prisma.ToolWhereUniqueInput | Prisma.ToolWhereUniqueInput[]
-}
-
-export type ToolUpdateManyWithoutCategoryNestedInput = {
-  create?: Prisma.XOR<Prisma.ToolCreateWithoutCategoryInput, Prisma.ToolUncheckedCreateWithoutCategoryInput> | Prisma.ToolCreateWithoutCategoryInput[] | Prisma.ToolUncheckedCreateWithoutCategoryInput[]
-  connectOrCreate?: Prisma.ToolCreateOrConnectWithoutCategoryInput | Prisma.ToolCreateOrConnectWithoutCategoryInput[]
-  upsert?: Prisma.ToolUpsertWithWhereUniqueWithoutCategoryInput | Prisma.ToolUpsertWithWhereUniqueWithoutCategoryInput[]
-  createMany?: Prisma.ToolCreateManyCategoryInputEnvelope
-  set?: Prisma.ToolWhereUniqueInput | Prisma.ToolWhereUniqueInput[]
-  disconnect?: Prisma.ToolWhereUniqueInput | Prisma.ToolWhereUniqueInput[]
-  delete?: Prisma.ToolWhereUniqueInput | Prisma.ToolWhereUniqueInput[]
-  connect?: Prisma.ToolWhereUniqueInput | Prisma.ToolWhereUniqueInput[]
-  update?: Prisma.ToolUpdateWithWhereUniqueWithoutCategoryInput | Prisma.ToolUpdateWithWhereUniqueWithoutCategoryInput[]
-  updateMany?: Prisma.ToolUpdateManyWithWhereWithoutCategoryInput | Prisma.ToolUpdateManyWithWhereWithoutCategoryInput[]
-  deleteMany?: Prisma.ToolScalarWhereInput | Prisma.ToolScalarWhereInput[]
-}
-
-export type ToolUncheckedUpdateManyWithoutCategoryNestedInput = {
-  create?: Prisma.XOR<Prisma.ToolCreateWithoutCategoryInput, Prisma.ToolUncheckedCreateWithoutCategoryInput> | Prisma.ToolCreateWithoutCategoryInput[] | Prisma.ToolUncheckedCreateWithoutCategoryInput[]
-  connectOrCreate?: Prisma.ToolCreateOrConnectWithoutCategoryInput | Prisma.ToolCreateOrConnectWithoutCategoryInput[]
-  upsert?: Prisma.ToolUpsertWithWhereUniqueWithoutCategoryInput | Prisma.ToolUpsertWithWhereUniqueWithoutCategoryInput[]
-  createMany?: Prisma.ToolCreateManyCategoryInputEnvelope
-  set?: Prisma.ToolWhereUniqueInput | Prisma.ToolWhereUniqueInput[]
-  disconnect?: Prisma.ToolWhereUniqueInput | Prisma.ToolWhereUniqueInput[]
-  delete?: Prisma.ToolWhereUniqueInput | Prisma.ToolWhereUniqueInput[]
-  connect?: Prisma.ToolWhereUniqueInput | Prisma.ToolWhereUniqueInput[]
-  update?: Prisma.ToolUpdateWithWhereUniqueWithoutCategoryInput | Prisma.ToolUpdateWithWhereUniqueWithoutCategoryInput[]
-  updateMany?: Prisma.ToolUpdateManyWithWhereWithoutCategoryInput | Prisma.ToolUpdateManyWithWhereWithoutCategoryInput[]
-  deleteMany?: Prisma.ToolScalarWhereInput | Prisma.ToolScalarWhereInput[]
-}
-
-export type ToolCreateWithoutCategoryInput = {
-  slug: string
-  data: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ToolUncheckedCreateWithoutCategoryInput = {
-  id?: number
-  slug: string
-  data: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ToolCreateOrConnectWithoutCategoryInput = {
-  where: Prisma.ToolWhereUniqueInput
-  create: Prisma.XOR<Prisma.ToolCreateWithoutCategoryInput, Prisma.ToolUncheckedCreateWithoutCategoryInput>
-}
-
-export type ToolCreateManyCategoryInputEnvelope = {
-  data: Prisma.ToolCreateManyCategoryInput | Prisma.ToolCreateManyCategoryInput[]
-}
-
-export type ToolUpsertWithWhereUniqueWithoutCategoryInput = {
-  where: Prisma.ToolWhereUniqueInput
-  update: Prisma.XOR<Prisma.ToolUpdateWithoutCategoryInput, Prisma.ToolUncheckedUpdateWithoutCategoryInput>
-  create: Prisma.XOR<Prisma.ToolCreateWithoutCategoryInput, Prisma.ToolUncheckedCreateWithoutCategoryInput>
-}
-
-export type ToolUpdateWithWhereUniqueWithoutCategoryInput = {
-  where: Prisma.ToolWhereUniqueInput
-  data: Prisma.XOR<Prisma.ToolUpdateWithoutCategoryInput, Prisma.ToolUncheckedUpdateWithoutCategoryInput>
-}
-
-export type ToolUpdateManyWithWhereWithoutCategoryInput = {
-  where: Prisma.ToolScalarWhereInput
-  data: Prisma.XOR<Prisma.ToolUpdateManyMutationInput, Prisma.ToolUncheckedUpdateManyWithoutCategoryInput>
-}
-
-export type ToolScalarWhereInput = {
-  AND?: Prisma.ToolScalarWhereInput | Prisma.ToolScalarWhereInput[]
-  OR?: Prisma.ToolScalarWhereInput[]
-  NOT?: Prisma.ToolScalarWhereInput | Prisma.ToolScalarWhereInput[]
-  id?: Prisma.IntFilter<"Tool"> | number
-  slug?: Prisma.StringFilter<"Tool"> | string
-  data?: Prisma.JsonFilter<"Tool">
-  categoryId?: Prisma.IntFilter<"Tool"> | number
-  createdAt?: Prisma.DateTimeFilter<"Tool"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Tool"> | Date | string
-}
-
-export type ToolCreateManyCategoryInput = {
-  id?: number
-  slug: string
-  data: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ToolUpdateWithoutCategoryInput = {
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ToolUncheckedUpdateWithoutCategoryInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ToolUncheckedUpdateManyWithoutCategoryInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  data?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
 
 export type ToolSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  name?: boolean
   slug?: boolean
+  category?: boolean
   data?: boolean
-  categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  category?: boolean | Prisma.ToolCategoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tool"]>
 
 export type ToolSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  name?: boolean
   slug?: boolean
+  category?: boolean
   data?: boolean
-  categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  category?: boolean | Prisma.ToolCategoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tool"]>
 
 export type ToolSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  name?: boolean
   slug?: boolean
+  category?: boolean
   data?: boolean
-  categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  category?: boolean | Prisma.ToolCategoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tool"]>
 
 export type ToolSelectScalar = {
   id?: boolean
+  name?: boolean
   slug?: boolean
+  category?: boolean
   data?: boolean
-  categoryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ToolOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "data" | "categoryId" | "createdAt" | "updatedAt", ExtArgs["result"]["tool"]>
-export type ToolInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  category?: boolean | Prisma.ToolCategoryDefaultArgs<ExtArgs>
-}
-export type ToolIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  category?: boolean | Prisma.ToolCategoryDefaultArgs<ExtArgs>
-}
-export type ToolIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  category?: boolean | Prisma.ToolCategoryDefaultArgs<ExtArgs>
-}
+export type ToolOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "category" | "data" | "createdAt" | "updatedAt", ExtArgs["result"]["tool"]>
 
 export type $ToolPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Tool"
-  objects: {
-    category: Prisma.$ToolCategoryPayload<ExtArgs>
-  }
+  objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
+    id: string
+    name: string
     slug: string
+    category: string
     data: runtime.JsonValue
-    categoryId: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["tool"]>
@@ -963,7 +792,6 @@ readonly fields: ToolFieldRefs;
  */
 export interface Prisma__ToolClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  category<T extends Prisma.ToolCategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ToolCategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__ToolCategoryClient<runtime.Types.Result.GetResult<Prisma.$ToolCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -993,10 +821,11 @@ export interface Prisma__ToolClient<T, Null = never, ExtArgs extends runtime.Typ
  * Fields of the Tool model
  */
 export interface ToolFieldRefs {
-  readonly id: Prisma.FieldRef<"Tool", 'Int'>
+  readonly id: Prisma.FieldRef<"Tool", 'String'>
+  readonly name: Prisma.FieldRef<"Tool", 'String'>
   readonly slug: Prisma.FieldRef<"Tool", 'String'>
+  readonly category: Prisma.FieldRef<"Tool", 'String'>
   readonly data: Prisma.FieldRef<"Tool", 'Json'>
-  readonly categoryId: Prisma.FieldRef<"Tool", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Tool", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Tool", 'DateTime'>
 }
@@ -1016,10 +845,6 @@ export type ToolFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.ToolOmit<ExtArgs> | null
   /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolInclude<ExtArgs> | null
-  /**
    * Filter, which Tool to fetch.
    */
   where: Prisma.ToolWhereUniqueInput
@@ -1038,10 +863,6 @@ export type ToolFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.ToolOmit<ExtArgs> | null
   /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolInclude<ExtArgs> | null
-  /**
    * Filter, which Tool to fetch.
    */
   where: Prisma.ToolWhereUniqueInput
@@ -1059,10 +880,6 @@ export type ToolFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Tool
    */
   omit?: Prisma.ToolOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolInclude<ExtArgs> | null
   /**
    * Filter, which Tool to fetch.
    */
@@ -1112,10 +929,6 @@ export type ToolFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.ToolOmit<ExtArgs> | null
   /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolInclude<ExtArgs> | null
-  /**
    * Filter, which Tool to fetch.
    */
   where?: Prisma.ToolWhereInput
@@ -1163,10 +976,6 @@ export type ToolFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the Tool
    */
   omit?: Prisma.ToolOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolInclude<ExtArgs> | null
   /**
    * Filter, which Tools to fetch.
    */
@@ -1216,10 +1025,6 @@ export type ToolCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.ToolOmit<ExtArgs> | null
   /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolInclude<ExtArgs> | null
-  /**
    * The data needed to create a Tool.
    */
   data: Prisma.XOR<Prisma.ToolCreateInput, Prisma.ToolUncheckedCreateInput>
@@ -1251,10 +1056,6 @@ export type ToolCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * The data used to create many Tools.
    */
   data: Prisma.ToolCreateManyInput | Prisma.ToolCreateManyInput[]
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1269,10 +1070,6 @@ export type ToolUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the Tool
    */
   omit?: Prisma.ToolOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolInclude<ExtArgs> | null
   /**
    * The data needed to update a Tool.
    */
@@ -1325,10 +1122,6 @@ export type ToolUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Tools to update.
    */
   limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1343,10 +1136,6 @@ export type ToolUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the Tool
    */
   omit?: Prisma.ToolOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolInclude<ExtArgs> | null
   /**
    * The filter to search for the Tool to update in case it exists.
    */
@@ -1373,10 +1162,6 @@ export type ToolDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the Tool
    */
   omit?: Prisma.ToolOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolInclude<ExtArgs> | null
   /**
    * Filter which Tool to delete.
    */
@@ -1409,8 +1194,4 @@ export type ToolDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the Tool
    */
   omit?: Prisma.ToolOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ToolInclude<ExtArgs> | null
 }

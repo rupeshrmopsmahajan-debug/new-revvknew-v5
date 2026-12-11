@@ -4,13 +4,13 @@ import { IconCheck, IconChevronDown, IconLanguage } from '@tabler/icons-react';
 import { useLocale } from 'next-intl';
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 
-import { usePathname, useRouter } from './navigation';
+import { useRouter } from './navigation';
 import { localeNames, routing } from './routing';
 
 export function LanguageSwitcher() {
   const locale = useLocale();
   const router = useRouter();
-  const pathname = usePathname();
+
   const [isPending, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
@@ -56,8 +56,15 @@ export function LanguageSwitcher() {
     close();
     triggerRef.current?.focus();
     if (nextLocale === locale) return;
+    // startTransition(() => {
+    //   router.replace(pathname, { locale: nextLocale });
+    // });
+
+    const { pathname, search, hash } = window.location;
+    const withoutLocale = pathname.replace(new RegExp(`^/${locale}(?=/|$)`), '') || '/';
+
     startTransition(() => {
-      router.replace(pathname, { locale: nextLocale });
+      router.replace(`${withoutLocale}${search}${hash}`, { locale: nextLocale });
     });
   };
 

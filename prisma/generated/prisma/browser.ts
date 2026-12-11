@@ -23,12 +23,22 @@ export * from './enums.ts';
  */
 export type CookieConsent = Prisma.CookieConsentModel
 /**
- * Model ToolCategory
- * 
- */
-export type ToolCategory = Prisma.ToolCategoryModel
-/**
  * Model Tool
  * 
  */
 export type Tool = Prisma.ToolModel
+/**
+ * Model Popup
+ * 
+ */
+export type Popup = Prisma.PopupModel
+/**
+ * Model PopupEvent
+ * 
+ */
+export type PopupEvent = Prisma.PopupEventModel
+/**
+ * Model PopupLead
+ * 
+ */
+export type PopupLead = Prisma.PopupLeadModel

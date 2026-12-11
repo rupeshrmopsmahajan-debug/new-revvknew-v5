@@ -1,4 +1,3 @@
- 
 'use client';
 
 import { useRef } from 'react';
@@ -144,7 +143,7 @@ export function Section_4({ data = {} }) {
             </div>
 
             {(data.badge_value || data.badge_label) && (
-              <figcaption className="absolute inset-e-0 bottom-0 max-w-56 rounded-ts-xl border-s border-t border-border bg-background pt-4 ps-4 sm:max-w-72 sm:pt-6 sm:ps-6">
+              <figcaption className="rounded-ts-xl absolute inset-e-0 bottom-0 max-w-56 border-s border-t border-border bg-background ps-4 pt-4 sm:max-w-72 sm:ps-6 sm:pt-6">
                 {data.badge_value && (
                   <p className="text-2xl font-semibold tracking-tight text-primary sm:text-4xl">
                     {data.badge_value}

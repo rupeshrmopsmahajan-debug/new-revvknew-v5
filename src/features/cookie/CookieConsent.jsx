@@ -169,17 +169,6 @@ export function CookieConsent({
     return () => window.removeEventListener(OPEN_EVENT, handler);
   }, [storageKey, categories, initialPrefs, show]);
 
-  // const commit = useCallback(
-  //   (next) => {
-  //     writeStored(storageKey, version, next);
-  //     setPrefs(next);
-  //     onChangeRef.current?.(next);
-  //     setOpen(false);
-  //     setExpanded(false);
-  //   },
-  //   [storageKey, version],
-  // );
-
   const commit = useCallback(
     (next, action) => {
       writeStored(storageKey, version, next);
@@ -191,24 +180,6 @@ export function CookieConsent({
     },
     [storageKey, version],
   );
-
-  // const acceptAll = () => {
-  //   const next = {};
-  //   for (const c of categories) next[c.id] = true;
-  //   commit(next);
-  // };
-
-  // const rejectAll = () => {
-  //   const next = {};
-  //   for (const c of categories) next[c.id] = Boolean(c.required);
-  //   commit(next);
-  // };
-
-  // const save = () => {
-  //   const next = {};
-  //   for (const c of categories) next[c.id] = Boolean(c.required) || Boolean(prefs[c.id]);
-  //   commit(next);
-  // };
 
   const acceptAll = () => {
     const next = {};

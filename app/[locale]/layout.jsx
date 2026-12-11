@@ -12,7 +12,7 @@ import { LenisScroll } from '@/components/ui/LenisScroll';
 import { Header } from '@/components/layout/header/Header';
 import { Footer } from '@/components/layout/footer/Footer';
 import { CookieConsent } from '../../src/features/cookie/CookieConsent';
-
+// import { PopupManager } from '../../src/components/popup/PopupManager';
 // import { Intercom } from '@/features/intercom/Intercom';
 // import { ChristmasSnow } from '@/components/home/ChristmasSnow';
 
@@ -58,7 +58,9 @@ export default async function RootLayout({ children }) {
         <NextIntlClientProvider>
           <Providers>
             {/* <ChristmasSnow /> */}
+
             <LenisScroll />
+
             <Link
               href="#main-content"
               className="sr-only z-100 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
@@ -70,8 +72,9 @@ export default async function RootLayout({ children }) {
               {children}
             </main>
             <Footer />
-          <CookieConsent delay={250} privacyHref="/privacy" />
+            <CookieConsent delay={250} privacyHref="/privacy" />
             {/* <Intercom calendlyUrl="https://calendly.com/your-team/intro" /> */}
+            {/* <PopupManager firstDelay={3000} nextDelay={50000} /> */}
           </Providers>
         </NextIntlClientProvider>
       </body>

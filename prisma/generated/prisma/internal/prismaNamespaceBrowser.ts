@@ -52,8 +52,10 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   CookieConsent: 'CookieConsent',
-  ToolCategory: 'ToolCategory',
-  Tool: 'Tool'
+  Tool: 'Tool',
+  Popup: 'Popup',
+  PopupEvent: 'PopupEvent',
+  PopupLead: 'PopupLead'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -84,27 +86,57 @@ export const CookieConsentScalarFieldEnum = {
 export type CookieConsentScalarFieldEnum = (typeof CookieConsentScalarFieldEnum)[keyof typeof CookieConsentScalarFieldEnum]
 
 
-export const ToolCategoryScalarFieldEnum = {
-  id: 'id',
-  slug: 'slug',
-  name: 'name',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ToolCategoryScalarFieldEnum = (typeof ToolCategoryScalarFieldEnum)[keyof typeof ToolCategoryScalarFieldEnum]
-
-
 export const ToolScalarFieldEnum = {
   id: 'id',
+  name: 'name',
   slug: 'slug',
+  category: 'category',
   data: 'data',
-  categoryId: 'categoryId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ToolScalarFieldEnum = (typeof ToolScalarFieldEnum)[keyof typeof ToolScalarFieldEnum]
+
+
+export const PopupScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  imageUrl: 'imageUrl',
+  redirectUrl: 'redirectUrl',
+  size: 'size',
+  hasForm: 'hasForm',
+  isActive: 'isActive',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PopupScalarFieldEnum = (typeof PopupScalarFieldEnum)[keyof typeof PopupScalarFieldEnum]
+
+
+export const PopupEventScalarFieldEnum = {
+  id: 'id',
+  popupId: 'popupId',
+  type: 'type',
+  visitorId: 'visitorId',
+  createdAt: 'createdAt'
+} as const
+
+export type PopupEventScalarFieldEnum = (typeof PopupEventScalarFieldEnum)[keyof typeof PopupEventScalarFieldEnum]
+
+
+export const PopupLeadScalarFieldEnum = {
+  id: 'id',
+  popupId: 'popupId',
+  workEmail: 'workEmail',
+  jobTitle: 'jobTitle',
+  createdAt: 'createdAt'
+} as const
+
+export type PopupLeadScalarFieldEnum = (typeof PopupLeadScalarFieldEnum)[keyof typeof PopupLeadScalarFieldEnum]
 
 
 export const SortOrder = {

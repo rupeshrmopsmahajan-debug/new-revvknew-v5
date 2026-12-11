@@ -9,7 +9,19 @@
 * 🟢 You can import this file directly.
 */
 
+export const PopupSize = {
+  SMALL: 'SMALL',
+  MEDIUM: 'MEDIUM',
+  LARGE: 'LARGE'
+} as const
+
+export type PopupSize = (typeof PopupSize)[keyof typeof PopupSize]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const PopupEventType = {
+  VIEW: 'VIEW',
+  CLICK: 'CLICK',
+  CLOSE: 'CLOSE'
+} as const
+
+export type PopupEventType = (typeof PopupEventType)[keyof typeof PopupEventType]

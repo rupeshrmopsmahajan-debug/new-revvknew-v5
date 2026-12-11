@@ -1,129 +1,50 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import Link from 'next/link';
-import {
-  IconArrowUpRight,
-  IconSearch,
-  IconX,
-  IconAlertCircle,
-  IconMoodEmpty,
-  IconCalculator,
-  IconHeartbeat,
-  IconCoin,
-  IconRuler2,
-  IconCalendarEvent,
-  IconCode,
-  IconSchool,
-  IconTools,
-} from '@tabler/icons-react';
-import { motion, AnimatePresence } from 'motion/react';
-import { useApi } from './useApi';
+import { IconArrowUpRight, IconMoodEmpty, IconSearch, IconTools, IconX } from '@tabler/icons-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
 
-const CATEGORY_ICONS = {
-  finance: IconCoin,
-  health: IconHeartbeat,
-  math: IconCalculator,
-  conversion: IconRuler2,
-  'date-time': IconCalendarEvent,
-  developer: IconCode,
-  education: IconSchool,
-};
+import { Link, useRouter } from '@/features/i18n/navigation';
+import { iconOf } from './tool-meta';
 
-const slugOf = (t) => t.category;
-const iconOf = (slug) => CATEGORY_ICONS[slug] || IconTools;
+const buildQuery = (q, category) => ({
+  ...(q.trim() ? { q: q.trim() } : {}),
+  ...(category !== 'all' ? { category } : {}),
+});
 
-function ToolCard({ tool, Icon }) {
-  return (
-    <motion.li
-      layout
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="min-w-0"
-    >
-      <Link
-        href={`/tools/${tool.slug}`}
-        className="group relative flex h-full flex-col gap-4 rounded-xl border border-border bg-card p-4 transition-colors outline-none hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-ring sm:p-5"
-      >
-        <div className="flex items-start justify-between gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground sm:size-11">
-            <Icon size={20} stroke={1.75} aria-hidden="true" />
-          </span>
-          <IconArrowUpRight
-            size={18}
-            aria-hidden="true"
-            className="shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
-          />
-        </div>
-        <div className="min-w-0 space-y-1.5">
-          <h3 className="card-title truncate sm:whitespace-normal">{tool.name}</h3>
-          <p className="card-text line-clamp-2">{tool.info}</p>
-        </div>
-      </Link>
-    </motion.li>
-  );
-}
+export default function AllTools({ tools, categories, total, q, active }) {
+  const router = useRouter();
+  const [query, setQuery] = useState(q);
+  const [isPending, startTransition] = useTransition();
 
-function Skeleton() {
-  return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-      {Array.from({ length: 6 }).map((_, i) => (
-        <div key={i} className="h-40 animate-pulse rounded-xl border border-border bg-muted" />
-      ))}
-    </div>
-  );
-}
+  // keep the input in sync when the URL changes (e.g. "Clear filters")
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setQuery(q), [q]);
 
-function Message({ Icon, title, text, onReset }) {
-  return (
-    <div className="flex flex-col items-center rounded-xl border border-border bg-muted px-4 py-16 text-center sm:py-20">
-      <Icon size={32} className="mb-4 text-muted-foreground" aria-hidden="true" />
-      <p className="mb-1 text-lg font-medium text-foreground">{title}</p>
-      <p className="text-sm text-muted-foreground">{text}</p>
-      {onReset && (
-        <button
-          type="button"
-          onClick={onReset}
-          className="mt-5 rounded-full border border-border bg-background px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-card"
-        >
-          Reset filters
-        </button>
-      )}
-    </div>
-  );
-}
+  // debounce: update the URL 350ms after the user stops typing
+  useEffect(() => {
+    if (query.trim() === q.trim()) return;
+    const t = setTimeout(() => {
+      startTransition(() => {
+        router.replace({ pathname: '/tools', query: buildQuery(query, active) }, { scroll: false });
+      });
+    }, 350);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query]);
 
-export default function AllTools() {
-  const { data: tools, isLoading, error } = useApi('/api/tools');
-  const [query, setQuery] = useState('');
-  const [active, setActive] = useState('all');
-
-  const categories = useMemo(() => {
-    const map = new Map();
-    (tools || []).forEach((t) => {
-      const item = map.get(slugOf(t)) || { slug: slugOf(t), name: t.categoryName, count: 0 };
-      item.count += 1;
-      map.set(item.slug, item);
-    });
-    return [...map.values()];
-  }, [tools]);
+  const matchedCount = tools.length;
+  const hasFilters = Boolean(q) || active !== 'all';
+  const allCount = categories.reduce((sum, c) => sum + c.count, 0);
 
   const groups = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const filtered = (tools || []).filter(
-      (t) =>
-        (active === 'all' || slugOf(t) === active) &&
-        (!q || `${t.name} ${t.info} ${t.example || ''}`.toLowerCase().includes(q)),
-    );
     const map = new Map();
-    filtered.forEach((t) => map.set(slugOf(t), [...(map.get(slugOf(t)) || []), t]));
+    for (const t of tools) {
+      if (!map.has(t.category)) map.set(t.category, []);
+      map.get(t.category).push(t);
+    }
     return [...map.entries()];
-  }, [tools, query, active]);
-
-  const total = tools?.length || 0;
-  const matchedCount = groups.reduce((acc, [, items]) => acc + items.length, 0);
-  const hasFilters = Boolean(query.trim()) || active !== 'all';
+  }, [tools]);
 
   return (
     <div className="pb-16 sm:pb-24">
@@ -166,72 +87,56 @@ export default function AllTools() {
       <div className="content-container grid min-w-0 gap-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10">
         <nav aria-label="Categories" className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0">
-            {[{ slug: 'all', name: 'All tools', count: total }, ...categories].map(({ slug, name, count }) => {
-              const Icon = slug === 'all' ? IconTools : iconOf(slug);
-              const isActive = active === slug;
-              return (
-                <li key={slug} className="shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setActive(slug)}
-                    aria-pressed={isActive}
-                    className={`flex w-full items-center gap-2.5 rounded-full px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors lg:gap-3 lg:rounded-lg lg:px-4 lg:py-2.5 ${
-                      isActive
-                        ? 'bg-primary text-primary-foreground'
-                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                    }`}
-                  >
-                    <Icon size={18} aria-hidden="true" className="shrink-0" />
-                    <span className="flex-1 text-left">
-                      {name}
-                    </span>
-                    <span className={`text-xs tabular-nums ${isActive ? 'opacity-80' : ''}`}>
-                      {count}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
+            {[{ slug: 'all', name: 'All tools', count: allCount }, ...categories].map(
+              ({ slug, name, count }) => {
+                const Icon = slug === 'all' ? IconTools : iconOf(slug);
+                const isActive = active === slug;
+                return (
+                  <li key={slug} className="shrink-0">
+                    <Link
+                      href={{ pathname: '/tools', query: buildQuery(q, slug) }}
+                      scroll={false}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={`flex w-full items-center gap-2.5 rounded-full px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors lg:gap-3 lg:rounded-lg lg:px-4 lg:py-2.5 ${
+                        isActive
+                          ? 'bg-primary text-primary-foreground'
+                          : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                      }`}
+                    >
+                      <Icon size={18} aria-hidden="true" className="shrink-0" />
+                      <span className="flex-1 text-left">{name}</span>
+                      <span className={`text-xs tabular-nums ${isActive ? 'opacity-80' : ''}`}>
+                        {count}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              },
+            )}
           </ul>
         </nav>
 
-        <main className="min-w-0 space-y-10 sm:space-y-14">
-          {hasFilters && !isLoading && !error && (
+        <main
+          className={`min-w-0 space-y-10 transition-opacity sm:space-y-14 ${isPending ? 'opacity-60' : ''}`}
+        >
+          {hasFilters && (
             <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
               <span>
                 Showing <strong className="font-medium text-foreground">{matchedCount}</strong> of{' '}
                 {total} tools
               </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery('');
-                  setActive('all');
-                }}
-                className="text-xs font-medium text-primary hover:underline"
-              >
+              <Link href="/tools" className="text-xs font-medium text-primary hover:underline">
                 Clear filters
-              </button>
+              </Link>
             </div>
           )}
 
-          {isLoading && <Skeleton />}
-          {error && (
-            <Message
-              Icon={IconAlertCircle}
-              title="Couldn't load tools"
-              text="Check your connection and refresh the page."
-            />
-          )}
-          {!isLoading && !error && groups.length === 0 && (
+          {groups.length === 0 && (
             <Message
               Icon={IconMoodEmpty}
               title="No tools match your search"
               text="Try a shorter keyword or choose another category."
-              onReset={() => {
-                setQuery('');
-                setActive('all');
-              }}
+              showReset
             />
           )}
 
@@ -257,6 +162,56 @@ export default function AllTools() {
           })}
         </main>
       </div>
+    </div>
+  );
+}
+
+function ToolCard({ tool, Icon }) {
+  return (
+    <motion.li
+      layout
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="min-w-0"
+    >
+      <Link
+        href={`/tools/${tool.slug}`}
+        className="group relative flex h-full flex-col gap-4 rounded-xl border border-border bg-card p-4 transition-colors outline-none hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-ring sm:p-5"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground sm:size-11">
+            <Icon size={20} stroke={1.75} aria-hidden="true" />
+          </span>
+          <IconArrowUpRight
+            size={18}
+            aria-hidden="true"
+            className="shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+          />
+        </div>
+        <div className="min-w-0 space-y-1.5">
+          <h3 className="card-title truncate sm:whitespace-normal">{tool.name}</h3>
+          <p className="card-text line-clamp-2">{tool.info}</p>
+        </div>
+      </Link>
+    </motion.li>
+  );
+}
+
+function Message({ Icon, title, text, showReset }) {
+  return (
+    <div className="flex flex-col items-center rounded-xl border border-border bg-muted px-4 py-16 text-center sm:py-20">
+      <Icon size={32} className="mb-4 text-muted-foreground" aria-hidden="true" />
+      <p className="mb-1 text-lg font-medium text-foreground">{title}</p>
+      <p className="text-sm text-muted-foreground">{text}</p>
+      {showReset && (
+        <Link
+          href="/tools"
+          className="mt-5 rounded-full border border-border bg-background px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-card"
+        >
+          Reset filters
+        </Link>
+      )}
     </div>
   );
 }

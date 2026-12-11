@@ -10,7 +10,7 @@ datasource db {
 model CookieConsent {
   id        String   @id @default(cuid())
   version   String
-  action    String   // accept_all | reject_all | custom
+  action    String
   necessary Boolean  @default(true)
   analytics Boolean  @default(false)
   marketing Boolean  @default(false)
@@ -21,23 +21,80 @@ model CookieConsent {
   @@index([createdAt])
 }
 
-model ToolCategory {
-  id        Int      @id @default(autoincrement())
-  slug      String   @unique
+model Tool {
+  id        String   @id @default(cuid())
   name      String
-  tools     Tool[]
+  slug      String   @unique
+  category  String
+  data      Json
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([category])
 }
 
-model Tool {
-  id         Int          @id @default(autoincrement())
-  slug       String       @unique
-  data       Json
-  categoryId Int
-  category   ToolCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  createdAt  DateTime     @default(now())
-  updatedAt  DateTime     @updatedAt
+enum PopupSize {
+  SMALL
+  MEDIUM
+  LARGE
+}
 
-  @@index([categoryId])   // added: faster lookup by category
+enum PopupEventType {
+  VIEW
+  CLICK
+  CLOSE
+}
+
+model Popup {
+  id          String    @id @default(cuid())
+  title       String
+  description String
+  imageUrl    String?
+  redirectUrl String?
+  size        PopupSize @default(SMALL)
+  hasForm     Boolean   @default(false)
+  isActive    Boolean   @default(true)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  events PopupEvent[]
+  leads  PopupLead[]
+
+  @@index([isActive, startsAt, endsAt])
+}
+
+model PopupEvent {
+  id        String         @id @default(cuid())
+  popupId   String
+  type      PopupEventType
+  visitorId String?
+  createdAt DateTime       @default(now())
+
+  popup Popup @relation(fields: [popupId], references: [id], onDelete: Cascade)
+
+  @@index([popupId, type, createdAt])
+}
+
+model PopupLead {
+  id        String   @id @default(cuid())
+  popupId   String
+  workEmail String
+  jobTitle  String
+  createdAt DateTime @default(now())
+
+  popup Popup @relation(fields: [popupId], references: [id], onDelete: Cascade)
+
+  @@unique([popupId, workEmail])
+  @@index([createdAt])
+}
+
+model Contact {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  data      Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

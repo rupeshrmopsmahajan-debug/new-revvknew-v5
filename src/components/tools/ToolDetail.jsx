@@ -1,51 +1,82 @@
 'use client';
 
-import { useState, useCallback } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
 import {
   IconArrowLeft,
-  IconChevronDown,
-  IconRotate,
-  IconAlertCircle,
   IconArrowUpRight,
   IconCalculator,
-  IconSparkles,
+  IconChevronDown,
   IconInfoCircle,
+  IconRotate,
+  IconSparkles,
 } from '@tabler/icons-react';
-import { motion, AnimatePresence } from 'motion/react';
-import { runLogic } from '../../lib/formula';
-import { useApi } from './useApi';
+import { evaluate } from 'mathjs';
+import { AnimatePresence, motion } from 'motion/react';
+import Image from 'next/image';
+import { useState } from 'react';
 
-export default function ToolDetail({ slug }) {
-  const { data: tool, isLoading, error } = useApi(`/api/tools/${encodeURIComponent(slug)}`);
+import { Link } from '@/features/i18n/navigation';
 
+const fmt = (v) =>
+  typeof v === 'number'
+    ? v.toLocaleString('en-IN', { maximumFractionDigits: 2 })
+    : String(v ?? '-');
+
+function runLogic(tool, values) {
+  const scope = {};
+
+  for (const f of tool.fields ?? []) {
+    const raw = values[f.id];
+    const n = Number(raw);
+    scope[f.id] = f.type === 'input' || !Number.isNaN(n) ? n : raw; // "18" -> 18, "Male" stays text
+  }
+
+  const out = {};
+  for (const step of tool.logic ?? []) {
+    let v;
+    if (step.type === 'lookup') {
+      v = step.values[values[step.field]];
+    } else if (step.type === 'tier') {
+      const n = Number(scope[step.compare]);
+      v = step.ranges.find((r) => n <= r.max)?.label;
+    } else {
+      v = evaluate(step.formula, scope);
+    }
+
+    if (typeof v === 'number' && !Number.isFinite(v)) {
+      throw new Error('Please check your values (division by zero or invalid number).');
+    }
+    scope[step.id] = v;
+    out[step.id] = v;
+  }
+  return out;
+}
+
+export default function ToolDetail({ tool }) {
   const [values, setValues] = useState({});
-  const [results, setResults] = useState({});
+  const [results, setResults] = useState(null);
+  const [error, setError] = useState('');
 
-  const setValue = useCallback((id, value) => setValues((p) => ({ ...p, [id]: value })), []);
+  const setValue = (id, value) => setValues((v) => ({ ...v, [id]: value }));
 
   const calculate = (e) => {
-    e?.preventDefault();
-    if (!tool?.logic) return;
-    setResults(runLogic(tool.logic, values));
+    e.preventDefault();
+    try {
+      setResults(runLogic(tool, values));
+      setError('');
+    } catch (err) {
+      setResults(null);
+      setError(err.message || 'Could not calculate. Check your values.');
+    }
   };
 
   const reset = () => {
     setValues({});
-    setResults({});
+    setResults(null);
+    setError('');
   };
 
-  if (isLoading) return <LoadingSkeleton />;
-  if (error || !tool) return <ErrorState notFound={error?.status === 404} />;
-
-  const items = tool.result?.items || [];
-  const [headline, ...rest] = items;
-  const hasResults = Object.keys(results).length > 0;
-  const fmt = (v) => {
-    if (typeof v !== 'number') return v || '—';
-    return Number.isFinite(v) ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : '—';
-  };
+  const hasResults = results !== null;
+  const [headline, ...rest] = tool.result?.items ?? [];
 
   return (
     <div className="content-container pt-6 pb-16 sm:pt-8 sm:pb-24">
@@ -150,6 +181,12 @@ export default function ToolDetail({ slug }) {
               </div>
             );
           })}
+
+          {error && (
+            <p role="alert" className="text-sm text-red-600">
+              {error}
+            </p>
+          )}
 
           <div className="flex flex-col gap-3 pt-2 sm:flex-row">
             <button
@@ -272,42 +309,5 @@ function RelatedTools({ categoryName, related = [] }) {
         ))}
       </ul>
     </section>
-  );
-}
-
-function LoadingSkeleton() {
-  return (
-    <div className="content-container animate-pulse py-12 sm:py-16">
-      <div className="mb-4 h-5 w-24 rounded bg-muted" />
-      <div className="mb-10 h-12 w-3/4 max-w-md rounded-lg bg-muted" />
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="h-96 rounded-xl bg-muted lg:col-span-7" />
-        <div className="h-64 rounded-xl bg-muted lg:col-span-5" />
-      </div>
-    </div>
-  );
-}
-
-function ErrorState({ notFound }) {
-  return (
-    <div className="content-container py-20 text-center sm:py-32">
-      <IconAlertCircle
-        size={44}
-        className="mx-auto mb-4 text-muted-foreground"
-        aria-hidden="true"
-      />
-      <h2 className="mb-2 text-xl font-medium sm:text-2xl">
-        {notFound ? <>We couldn&apos;t find this tool</> : <>Couldn&apos;t load this tool</>}
-      </h2>
-      <p className="mb-6 text-sm text-muted-foreground sm:text-base">
-        {notFound ? 'It may have moved or been removed.' : 'Check your connection and refresh the page.'}
-      </p>
-      <Link
-        href="/tools"
-        className="inline-block rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground sm:text-base"
-      >
-        Browse all tools
-      </Link>
-    </div>
   );
 }
