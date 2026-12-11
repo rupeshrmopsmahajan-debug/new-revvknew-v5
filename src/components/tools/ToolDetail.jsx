@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -15,51 +14,21 @@ import {
   IconInfoCircle,
 } from '@tabler/icons-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { getTool, getToolsByCategory } from './tools';
+import { runLogic } from '../../lib/formula';
+import { useApi } from './useApi';
 
-const labelOf = (slug = '') =>
-  slug
-    .toString()
-    .split('-')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
-
-export default function ToolDetail() {
-  const { slug } = useParams();
-  const tool = getTool(slug);
-  const isLoading = false;
-  const error = null;
+export default function ToolDetail({ slug }) {
+  const { data: tool, isLoading, error } = useApi(`/api/tools/${encodeURIComponent(slug)}`);
 
   const [values, setValues] = useState({});
   const [results, setResults] = useState({});
 
   const setValue = useCallback((id, value) => setValues((p) => ({ ...p, [id]: value })), []);
 
-  const evaluateFormula = useCallback((formula, vars) => {
-    try {
-      const keys = Object.keys(vars);
-      const args = keys.map((k) => Number(vars[k]) || 0);
-      return new Function(...keys, `return ${formula}`)(...args);
-    } catch {
-      return 0;
-    }
-  }, []);
-
   const calculate = (e) => {
     e?.preventDefault();
     if (!tool?.logic) return;
-    const computed = {};
-    tool.logic.forEach((rule) => {
-      if (rule.formula) {
-        computed[rule.id] = evaluateFormula(rule.formula, { ...values, ...computed });
-      } else if (rule.type === 'lookup') {
-        computed[rule.id] = rule.values[values[rule.field]] || 0;
-      } else if (rule.type === 'tier') {
-        const tier = rule.ranges.find((r) => computed[rule.compare] <= r.max);
-        computed[rule.id] = tier?.label || '';
-      }
-    });
-    setResults(computed);
+    setResults(runLogic(tool.logic, values));
   };
 
   const reset = () => {
@@ -68,13 +37,15 @@ export default function ToolDetail() {
   };
 
   if (isLoading) return <LoadingSkeleton />;
-  if (error || !tool) return <ErrorState />;
+  if (error || !tool) return <ErrorState notFound={error?.status === 404} />;
 
   const items = tool.result?.items || [];
   const [headline, ...rest] = items;
   const hasResults = Object.keys(results).length > 0;
-  const fmt = (v) =>
-    typeof v === 'number' ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : v;
+  const fmt = (v) => {
+    if (typeof v !== 'number') return v || '—';
+    return Number.isFinite(v) ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : '—';
+  };
 
   return (
     <div className="content-container pt-6 pb-16 sm:pt-8 sm:pb-24">
@@ -91,7 +62,7 @@ export default function ToolDetail() {
         {tool.category && (
           <>
             <span aria-hidden="true">/</span>
-            <span>{labelOf(tool.category)}</span>
+            <span>{tool.categoryName}</span>
           </>
         )}
       </nav>
@@ -137,6 +108,7 @@ export default function ToolDetail() {
                 {field.type === 'input' ? (
                   <input
                     id={id}
+                    required
                     type="number"
                     step="any"
                     inputMode="decimal"
@@ -150,6 +122,7 @@ export default function ToolDetail() {
                   <div className="relative">
                     <select
                       id={id}
+                      required
                       aria-describedby={hintId}
                       value={values[field.id] ?? ''}
                       onChange={(e) => setValue(field.id, e.target.value)}
@@ -262,15 +235,12 @@ export default function ToolDetail() {
         </aside>
       </div>
 
-      <RelatedTools category={tool.category} currentSlug={tool.slug} />
+      <RelatedTools categoryName={tool.categoryName} related={tool.related} />
     </div>
   );
 }
 
-function RelatedTools({ category, currentSlug }) {
-  const related = getToolsByCategory(category)
-    .filter((t) => t.slug !== currentSlug)
-    .slice(0, 3);
+function RelatedTools({ categoryName, related = [] }) {
   if (!related.length) return null;
 
   return (
@@ -279,7 +249,7 @@ function RelatedTools({ category, currentSlug }) {
         id="related-title"
         className="mb-4 text-xl font-medium tracking-tight sm:mb-5 sm:text-2xl"
       >
-        More {category ? labelOf(category) : ''} tools
+        More {categoryName} tools
       </h2>
       <ul className="grid gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {related.map((t) => (
@@ -318,7 +288,7 @@ function LoadingSkeleton() {
   );
 }
 
-function ErrorState() {
+function ErrorState({ notFound }) {
   return (
     <div className="content-container py-20 text-center sm:py-32">
       <IconAlertCircle
@@ -326,9 +296,11 @@ function ErrorState() {
         className="mx-auto mb-4 text-muted-foreground"
         aria-hidden="true"
       />
-      <h2 className="mb-2 text-xl font-medium sm:text-2xl">We couldn&apos;t find this tool</h2>
+      <h2 className="mb-2 text-xl font-medium sm:text-2xl">
+        {notFound ? <>We couldn&apos;t find this tool</> : <>Couldn&apos;t load this tool</>}
+      </h2>
       <p className="mb-6 text-sm text-muted-foreground sm:text-base">
-        It may have moved or been removed.
+        {notFound ? 'It may have moved or been removed.' : 'Check your connection and refresh the page.'}
       </p>
       <Link
         href="/tools"

@@ -18,7 +18,7 @@ import {
   IconTools,
 } from '@tabler/icons-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { TOOLS } from './tools';
+import { useApi } from './useApi';
 
 const CATEGORY_ICONS = {
   finance: IconCoin,
@@ -30,12 +30,7 @@ const CATEGORY_ICONS = {
   education: IconSchool,
 };
 
-const slugOf = (t) => (t.category || 'other').toString().toLowerCase().replace(/\s+/g, '-');
-const labelOf = (slug) =>
-  slug
-    .split('-')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
+const slugOf = (t) => t.category;
 const iconOf = (slug) => CATEGORY_ICONS[slug] || IconTools;
 
 function ToolCard({ tool, Icon }) {
@@ -100,16 +95,18 @@ function Message({ Icon, title, text, onReset }) {
 }
 
 export default function AllTools() {
-  const tools = TOOLS;
-  const isLoading = false;
-  const error = null;
+  const { data: tools, isLoading, error } = useApi('/api/tools');
   const [query, setQuery] = useState('');
   const [active, setActive] = useState('all');
 
   const categories = useMemo(() => {
     const map = new Map();
-    (tools || []).forEach((t) => map.set(slugOf(t), (map.get(slugOf(t)) || 0) + 1));
-    return [...map.entries()].map(([slug, count]) => ({ slug, count }));
+    (tools || []).forEach((t) => {
+      const item = map.get(slugOf(t)) || { slug: slugOf(t), name: t.categoryName, count: 0 };
+      item.count += 1;
+      map.set(item.slug, item);
+    });
+    return [...map.values()];
   }, [tools]);
 
   const groups = useMemo(() => {
@@ -169,7 +166,7 @@ export default function AllTools() {
       <div className="content-container grid min-w-0 gap-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10">
         <nav aria-label="Categories" className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0">
-            {[{ slug: 'all', count: total }, ...categories].map(({ slug, count }) => {
+            {[{ slug: 'all', name: 'All tools', count: total }, ...categories].map(({ slug, name, count }) => {
               const Icon = slug === 'all' ? IconTools : iconOf(slug);
               const isActive = active === slug;
               return (
@@ -186,7 +183,7 @@ export default function AllTools() {
                   >
                     <Icon size={18} aria-hidden="true" className="shrink-0" />
                     <span className="flex-1 text-left">
-                      {slug === 'all' ? 'All tools' : labelOf(slug)}
+                      {name}
                     </span>
                     <span className={`text-xs tabular-nums ${isActive ? 'opacity-80' : ''}`}>
                       {count}
@@ -244,7 +241,7 @@ export default function AllTools() {
               <section key={slug} aria-labelledby={`cat-${slug}`} className="min-w-0">
                 <div className="mb-4 flex flex-wrap items-center gap-2.5 sm:mb-5 sm:gap-3">
                   <h2 id={`cat-${slug}`} className="text-xl font-medium tracking-tight sm:text-2xl">
-                    {labelOf(slug)}
+                    {items[0].categoryName}
                   </h2>
                   <span className="tag">{items.length} tools</span>
                 </div>

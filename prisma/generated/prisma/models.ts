@@ -9,4 +9,6 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/CookieConsent.ts'
+export type * from './models/ToolCategory.ts'
+export type * from './models/Tool.ts'
 export type * from './commonInputTypes.ts'

@@ -1,5 +1,13 @@
-/* Tool definitions and calculation rules.
+/* Seed data only. After seeding, the database is the source of truth.
    Field ids are used as variable names in formulas, so keep them valid JS identifiers. */
+
+export const CATEGORIES = [
+  { slug: 'finance', name: 'Finance' },
+  { slug: 'health', name: 'Health' },
+  { slug: 'math', name: 'Math' },
+  { slug: 'conversion', name: 'Conversion' },
+  { slug: 'date-time', name: 'Date Time' },
+];
 
 const num = (id, label, placeholder = '0.00', hint = '') => ({
   id,
@@ -38,7 +46,7 @@ export const TOOLS = [
       {
         id: 'emi',
         formula:
-          'loan * (rate / 1200) * Math.pow(1 + rate / 1200, years * 12) / (Math.pow(1 + rate / 1200, years * 12) - 1)',
+          'rate == 0 ? loan / (years * 12) : loan * (rate / 1200) * Math.pow(1 + rate / 1200, years * 12) / (Math.pow(1 + rate / 1200, years * 12) - 1)',
       },
       { id: 'total', formula: 'emi * years * 12' },
       { id: 'interest', formula: 'total - loan' },
@@ -69,7 +77,7 @@ export const TOOLS = [
       {
         id: 'value',
         formula:
-          'monthly * ((Math.pow(1 + rate / 1200, years * 12) - 1) / (rate / 1200)) * (1 + rate / 1200)',
+          'rate == 0 ? monthly * years * 12 : monthly * ((Math.pow(1 + rate / 1200, years * 12) - 1) / (rate / 1200)) * (1 + rate / 1200)',
       },
       { id: 'invested', formula: 'monthly * years * 12' },
       { id: 'gain', formula: 'value - invested' },
@@ -420,8 +428,3 @@ export const TOOLS = [
     },
   },
 ];
-
-export const getTool = (slug) => TOOLS.find((t) => t.slug === slug) || null;
-
-export const getToolsByCategory = (category) =>
-  !category || category === 'all' ? TOOLS : TOOLS.filter((t) => t.category === category);

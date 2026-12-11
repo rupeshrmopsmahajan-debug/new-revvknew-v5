@@ -80,7 +80,7 @@ function FeaturedCaseStudy({ item, ctaLabel }) {
       </div>
 
       {item.image && (
-        <div className="relative isolate aspect-14/9 overflow-hidden rounded-lg border border-border bg-muted">
+        <div className="relative isolate aspect-14/9 overflow-hidden rounded-lg">
           <Reveal effect="aperture" className="absolute inset-0">
             <Image
               src={item.image}

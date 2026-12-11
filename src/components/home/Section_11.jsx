@@ -141,7 +141,7 @@ export function Section_11({ items: itemsProp, defaultOpen = 0, namespace = 'Sec
           </div>
         </div>
 
-        <div className="relative isolate aspect-4/3 overflow-hidden rounded-xl border border-border bg-card lg:sticky lg:top-[calc(var(--header-h-lg,4.75rem)+1.5rem)] lg:aspect-auto lg:h-[calc(100svh-var(--header-h-lg,4.75rem)-3rem)] lg:self-start">
+        <div className="relative isolate aspect-4/3 overflow-hidden rounded-xl lg:sticky lg:top-[calc(var(--header-h-lg,4.75rem)+1.5rem)] lg:aspect-auto lg:h-[calc(100svh-var(--header-h-lg,4.75rem)-3rem)] lg:self-start">
           <Reveal effect="aperture" className="relative h-full w-full">
             {content.items.map(
               (item, i) =>

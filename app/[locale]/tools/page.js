@@ -1,4 +1,3 @@
- 
 import AllTools from '../../../src/components/tools/AllTools';
 
 export const metadata = {
